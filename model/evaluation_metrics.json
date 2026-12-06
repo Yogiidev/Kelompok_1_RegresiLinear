@@ -1,0 +1,1617 @@
+{
+  "test": {
+    "r2": 0.6595711365569137,
+    "mae": 19863289.832993325,
+    "rmse": 40643272.232623026
+  },
+  "train": {
+    "r2": 0.8823483348048987,
+    "mae": 12191521.612236023,
+    "rmse": 22609854.650797337
+  },
+  "baseline": {
+    "r2": -0.024752983126433925,
+    "mae": 50600338.30410341,
+    "rmse": 70515578.70025057
+  },
+  "cross_validation": {
+    "basic": {
+      "features": [
+        "brand",
+        "production_year",
+        "mileage",
+        "transmission"
+      ],
+      "fold_r2": [
+        0.35232604419536184,
+        0.3141885832377147,
+        0.23453070809886867,
+        0.21305712800147503,
+        0.2253631112128831
+      ],
+      "mean_r2": 0.26789311494926066,
+      "std_r2": 0.055138057271415485,
+      "fold_mae": [
+        41103255.757001586,
+        40524932.5868606,
+        41618515.91179697,
+        39181434.962703526,
+        37967230.95169396
+      ],
+      "mean_mae": 40079074.03401133,
+      "std_mae": 1332910.8336724092,
+      "fold_rmse": [
+        59539330.45984686,
+        60837903.81083842,
+        54991888.29866892,
+        52395213.17447417,
+        50288273.262365155
+      ],
+      "mean_rmse": 55610521.8012387,
+      "std_rmse": 4044955.0463665486
+    },
+    "extended": {
+      "features": [
+        "brand",
+        "production_year",
+        "mileage",
+        "transmission",
+        "model",
+        "location",
+        "rear_camera",
+        "sun_roof",
+        "auto_retract_mirror",
+        "electric_parking_brake",
+        "map_navigator",
+        "vehicle_stability_control",
+        "keyless_push_start",
+        "sports_mode",
+        "camera_360_view",
+        "power_sliding_door",
+        "auto_cruise_control"
+      ],
+      "fold_r2": [
+        0.5921782265512338,
+        0.6090947769416113,
+        0.22399645544568658,
+        0.6281192553037827,
+        0.6776720977473667
+      ],
+      "mean_r2": 0.5462121623979362,
+      "std_r2": 0.16363407380047404,
+      "fold_mae": [
+        24682614.772306178,
+        26893775.386375464,
+        32456088.273714025,
+        22364805.384219956,
+        21303221.017494943
+      ],
+      "mean_mae": 25540100.966822114,
+      "std_mae": 3960612.356162414,
+      "fold_rmse": [
+        47245552.72784203,
+        45931182.15561442,
+        55368989.63890321,
+        36018187.50932415,
+        32438934.978155617
+      ],
+      "mean_rmse": 43400569.40196788,
+      "std_rmse": 8235143.863991593
+    }
+  },
+  "selected_configuration": "extended",
+  "test_only_categories": {
+    "brand": [],
+    "model": [
+      "AGYA TRD SPORTIVO 1.0",
+      "ALMAZ LT LUX CVT 1.5",
+      "ALMAZ S+T SMART ENJOY 1.5",
+      "BRIO E 1.3",
+      "CORTEZ C T LUX 1.5",
+      "CORTEZ L T LUX 1.5",
+      "CR-V 2.0",
+      "CRETA PRIME 1.5",
+      "CX-3 TOURING 2.0",
+      "ECLIPSE CROSS ULTIMATE 1.5",
+      "ERTIGA DREZA GS 1.4",
+      "FORTUNER VRZ GR SPORT 2.8",
+      "FREED E 1.5",
+      "JAZZ RS 1.5",
+      "S-PRESSO 1.0",
+      "SIRION 1.3",
+      "XENIA R DLX 1.3",
+      "XENIA R SPORTY 1.3",
+      "XENIA X 1.3",
+      "XENIA X STD 1.3"
+    ],
+    "transmission": [],
+    "location": []
+  },
+  "groups_disjoint": true,
+  "interval": {
+    "method": null,
+    "target_coverage": null,
+    "actual_coverage": null
+  },
+  "deployment_support": {
+    "supported_test_rows": 100,
+    "unsupported_test_rows": 22,
+    "supported_fraction": 0.819672131147541,
+    "supported_test_metrics": {
+      "r2": 0.7565043316129525,
+      "mae": 15110535.10028509,
+      "rmse": 29597531.407287695
+    },
+    "description": "Metrik test utama mencakup seluruh test set termasuk varian baru. API menolak kategori dan kombinasi di luar training."
+  },
+  "version": "1.0.0-e527aa3503cf",
+  "algorithm": "Multiple Linear Regression",
+  "model_version": "1.0.0-e527aa3503cf",
+  "training_data_count": 487,
+  "testing_data_count": 122,
+  "training_metrics": {
+    "r2": 0.8823483348048987,
+    "mae": 12191521.612236023,
+    "rmse": 22609854.650797337
+  },
+  "testing_metrics": {
+    "r2": 0.6595711365569137,
+    "mae": 19863289.832993325,
+    "rmse": 40643272.232623026
+  },
+  "r2_score": 0.6595711365569137,
+  "mae": 19863289.832993325,
+  "rmse": 40643272.232623026,
+  "selected_features": [
+    "brand",
+    "production_year",
+    "mileage",
+    "transmission",
+    "model",
+    "location",
+    "rear_camera",
+    "sun_roof",
+    "auto_retract_mirror",
+    "electric_parking_brake",
+    "map_navigator",
+    "vehicle_stability_control",
+    "keyless_push_start",
+    "sports_mode",
+    "camera_360_view",
+    "power_sliding_door",
+    "auto_cruise_control"
+  ],
+  "validation_results": {
+    "basic": {
+      "features": [
+        "brand",
+        "production_year",
+        "mileage",
+        "transmission"
+      ],
+      "fold_r2": [
+        0.35232604419536184,
+        0.3141885832377147,
+        0.23453070809886867,
+        0.21305712800147503,
+        0.2253631112128831
+      ],
+      "mean_r2": 0.26789311494926066,
+      "std_r2": 0.055138057271415485,
+      "fold_mae": [
+        41103255.757001586,
+        40524932.5868606,
+        41618515.91179697,
+        39181434.962703526,
+        37967230.95169396
+      ],
+      "mean_mae": 40079074.03401133,
+      "std_mae": 1332910.8336724092,
+      "fold_rmse": [
+        59539330.45984686,
+        60837903.81083842,
+        54991888.29866892,
+        52395213.17447417,
+        50288273.262365155
+      ],
+      "mean_rmse": 55610521.8012387,
+      "std_rmse": 4044955.0463665486
+    },
+    "extended": {
+      "features": [
+        "brand",
+        "production_year",
+        "mileage",
+        "transmission",
+        "model",
+        "location",
+        "rear_camera",
+        "sun_roof",
+        "auto_retract_mirror",
+        "electric_parking_brake",
+        "map_navigator",
+        "vehicle_stability_control",
+        "keyless_push_start",
+        "sports_mode",
+        "camera_360_view",
+        "power_sliding_door",
+        "auto_cruise_control"
+      ],
+      "fold_r2": [
+        0.5921782265512338,
+        0.6090947769416113,
+        0.22399645544568658,
+        0.6281192553037827,
+        0.6776720977473667
+      ],
+      "mean_r2": 0.5462121623979362,
+      "std_r2": 0.16363407380047404,
+      "fold_mae": [
+        24682614.772306178,
+        26893775.386375464,
+        32456088.273714025,
+        22364805.384219956,
+        21303221.017494943
+      ],
+      "mean_mae": 25540100.966822114,
+      "std_mae": 3960612.356162414,
+      "fold_rmse": [
+        47245552.72784203,
+        45931182.15561442,
+        55368989.63890321,
+        36018187.50932415,
+        32438934.978155617
+      ],
+      "mean_rmse": 43400569.40196788,
+      "std_rmse": 8235143.863991593
+    }
+  },
+  "baseline_metrics": {
+    "r2": -0.024752983126433925,
+    "mae": 50600338.30410341,
+    "rmse": 70515578.70025057
+  },
+  "visualization": {
+    "actual_vs_predicted": [
+      {
+        "actual": 82000000.0,
+        "predicted": 165322767.0883241,
+        "residual": -83322767.0883241,
+        "source_record_hash": "14b2a5b55567a3b5d0ab59feccbc72abb9ee8643192d0bde38d6f9752b4bf3c3",
+        "absolute_error": 83322767.0883241
+      },
+      {
+        "actual": 105500000.0,
+        "predicted": 92493519.68630797,
+        "residual": 13006480.313692033,
+        "source_record_hash": "f4a0c79f404bdd4bf4ea92437f38b4bcd0a54773002713520d53549d4664c04b",
+        "absolute_error": 13006480.313692033
+      },
+      {
+        "actual": 114000000.0,
+        "predicted": 114200173.82710448,
+        "residual": -200173.82710447907,
+        "source_record_hash": "7e3818dd5559cdc1d8e63ab892dd9c052a7544fb8b129011a6206fde59e0eabe",
+        "absolute_error": 200173.82710447907
+      },
+      {
+        "actual": 208000000.0,
+        "predicted": 232126022.81795672,
+        "residual": -24126022.817956716,
+        "source_record_hash": "a7b8bc276f6fbfcd2758013b0f55b89f55cba7cb2cc6b139bdfd1ae251b8df2b",
+        "absolute_error": 24126022.817956716
+      },
+      {
+        "actual": 228000000.0,
+        "predicted": 150692440.2591799,
+        "residual": 77307559.74082011,
+        "source_record_hash": "ac1454bb7a1edad08f8a351de118ab4a82d9cf3770be8d3848b9536c95e242d7",
+        "absolute_error": 77307559.74082011
+      },
+      {
+        "actual": 254000000.0,
+        "predicted": 253959281.6847192,
+        "residual": 40718.3152807951,
+        "source_record_hash": "3ddae104750369ab97115154700babe6dfe92b9bd59e41d6dee66369986bab50",
+        "absolute_error": 40718.3152807951
+      },
+      {
+        "actual": 233000000.0,
+        "predicted": 225990447.2017855,
+        "residual": 7009552.798214495,
+        "source_record_hash": "62c149731630209beba4d3ac1212cf50f3a15ed75fffb649c2d15d971e74ac01",
+        "absolute_error": 7009552.798214495
+      },
+      {
+        "actual": 106000000.0,
+        "predicted": 108616674.08700716,
+        "residual": -2616674.087007165,
+        "source_record_hash": "df2c500df08bdc3ce596fa736d69d1dc229911e95bbf43f08b6063fd40568b11",
+        "absolute_error": 2616674.087007165
+      },
+      {
+        "actual": 207000000.0,
+        "predicted": 181776061.41343644,
+        "residual": 25223938.586563557,
+        "source_record_hash": "0de32c26d94f0798ddf2eb9d7954ac75f9e3757c5249262b0a9243aa2b6f2f2b",
+        "absolute_error": 25223938.586563557
+      },
+      {
+        "actual": 257000000.0,
+        "predicted": 250814168.15410277,
+        "residual": 6185831.8458972275,
+        "source_record_hash": "14f44d51c61814a3a6c060e3e176708472ceedd6a5a343742b540f52eb59590e",
+        "absolute_error": 6185831.8458972275
+      },
+      {
+        "actual": 148000000.0,
+        "predicted": 147866533.65654427,
+        "residual": 133466.34345573187,
+        "source_record_hash": "656de22bf7a96f61fc5d622dcfe292cf4098f6a9bc2e1b208bf2633eaff94694",
+        "absolute_error": 133466.34345573187
+      },
+      {
+        "actual": 168000000.0,
+        "predicted": 134070278.26339898,
+        "residual": 33929721.736601025,
+        "source_record_hash": "608f30d88a313b5301240a48c413f44828ebdc64f902a5b37938c01713efafce",
+        "absolute_error": 33929721.736601025
+      },
+      {
+        "actual": 176000000.0,
+        "predicted": 169450798.56745714,
+        "residual": 6549201.4325428605,
+        "source_record_hash": "71d0f280984c77ff226904daf0bb01bf93ce8511d6568c3a1f1ac0788b4a17a9",
+        "absolute_error": 6549201.4325428605
+      },
+      {
+        "actual": 160000000.0,
+        "predicted": 158468342.3979038,
+        "residual": 1531657.6020962,
+        "source_record_hash": "4027cc2ffe7358e703c6c611d650df6752b91cb279fa5b8b963c7f96e5d78451",
+        "absolute_error": 1531657.6020962
+      },
+      {
+        "actual": 100000000.0,
+        "predicted": 95724276.22327903,
+        "residual": 4275723.776720971,
+        "source_record_hash": "d60fa19cdb555efc3c23158c0a52ccd53926930d24fe90d10de9aa7b280e00a0",
+        "absolute_error": 4275723.776720971
+      },
+      {
+        "actual": 219000000.0,
+        "predicted": 221594822.03265497,
+        "residual": -2594822.032654971,
+        "source_record_hash": "26406539309f6c6e6bfc67b3e3ecb284dcdc82649542788b3137d4131b092475",
+        "absolute_error": 2594822.032654971
+      },
+      {
+        "actual": 360000000.0,
+        "predicted": 277048970.9030404,
+        "residual": 82951029.09695959,
+        "source_record_hash": "0ad06cc8f76e541bf114dcaba98b8beca0c8c379625d983c01eb4d8f31b8fa24",
+        "absolute_error": 82951029.09695959
+      },
+      {
+        "actual": 116000000.0,
+        "predicted": 104837908.27718064,
+        "residual": 11162091.722819358,
+        "source_record_hash": "61984e5ee4f41925f0e6f8406c91ea886f319566259d8c738a2170f2189bcc09",
+        "absolute_error": 11162091.722819358
+      },
+      {
+        "actual": 160000000.0,
+        "predicted": 134112282.52043755,
+        "residual": 25887717.479562446,
+        "source_record_hash": "f246e5947d993effb2070e726c1916e3606100d11f7cce19b75eb96595371113",
+        "absolute_error": 25887717.479562446
+      },
+      {
+        "actual": 206000000.0,
+        "predicted": 226808245.2679966,
+        "residual": -20808245.26799661,
+        "source_record_hash": "1f32833d7dc127fa91a2b040badd6eb1121c537153616a5a3825fb631e488a51",
+        "absolute_error": 20808245.26799661
+      },
+      {
+        "actual": 156000000.0,
+        "predicted": 155423597.9142083,
+        "residual": 576402.085791707,
+        "source_record_hash": "bce7abfa415b4d7084d44da003079fa8947a2360aade795ae92fbb8155a88532",
+        "absolute_error": 576402.085791707
+      },
+      {
+        "actual": 145000000.0,
+        "predicted": 157379160.77692854,
+        "residual": -12379160.776928544,
+        "source_record_hash": "faad9361cf4125ad3646a75c31775b84893dd2f1be39305e9dd878e453c1583c",
+        "absolute_error": 12379160.776928544
+      },
+      {
+        "actual": 163000000.0,
+        "predicted": 145050838.81825733,
+        "residual": 17949161.18174267,
+        "source_record_hash": "786434985340a9aede71f73ab6c071422c37ab395c69b13ac72799e232e37c32",
+        "absolute_error": 17949161.18174267
+      },
+      {
+        "actual": 248000000.0,
+        "predicted": 218214211.65253153,
+        "residual": 29785788.347468466,
+        "source_record_hash": "a767a6b33f4763c39a1ea7f478e3188265c304c668f22af327437e844ff3a8d7",
+        "absolute_error": 29785788.347468466
+      },
+      {
+        "actual": 336000000.0,
+        "predicted": 395588827.7399208,
+        "residual": -59588827.739920795,
+        "source_record_hash": "1564f17ac59ab48225d6634c08a4d03f3d0ada8a3745f0861f200b608a29b7f0",
+        "absolute_error": 59588827.739920795
+      },
+      {
+        "actual": 218000000.0,
+        "predicted": 221259999.80661497,
+        "residual": -3259999.806614965,
+        "source_record_hash": "2c9e5629675aa6c13247c686a93746ea81cb7780ec471f1f758054a52dcdd444",
+        "absolute_error": 3259999.806614965
+      },
+      {
+        "actual": 129000000.0,
+        "predicted": 115565149.80691981,
+        "residual": 13434850.193080187,
+        "source_record_hash": "556adcbc81351c231a2a12d7241ba8ec649304eb77d3fcaf1cbd35e75beee81d",
+        "absolute_error": 13434850.193080187
+      },
+      {
+        "actual": 336000000.0,
+        "predicted": 303267639.06495357,
+        "residual": 32732360.935046434,
+        "source_record_hash": "c94d3aeb59a8b69981555fab9535a7be9db9cd28c9bde48da89ffc14c3cb7cf9",
+        "absolute_error": 32732360.935046434
+      },
+      {
+        "actual": 142000000.0,
+        "predicted": 146147102.80577803,
+        "residual": -4147102.8057780266,
+        "source_record_hash": "ffbdc87a373923dd60f79a6ca784d28acfaadc5f50d5e694f6d8bbe1f2354fe9",
+        "absolute_error": 4147102.8057780266
+      },
+      {
+        "actual": 241000000.0,
+        "predicted": 218790599.62560818,
+        "residual": 22209400.374391824,
+        "source_record_hash": "8ea3ece20e203a50924769f1d5c90b48e85e9d167511a5866bfc4ed8be8b8c35",
+        "absolute_error": 22209400.374391824
+      },
+      {
+        "actual": 115000000.0,
+        "predicted": 105657678.40292065,
+        "residual": 9342321.597079352,
+        "source_record_hash": "fed748dc898f5feac858448a8b43f85606f91b16bb3b7ec10628821aeffdd6b0",
+        "absolute_error": 9342321.597079352
+      },
+      {
+        "actual": 198000000.0,
+        "predicted": 206628125.61527365,
+        "residual": -8628125.615273654,
+        "source_record_hash": "4e49cb91dbe1210bff600ede676de61c0312f56a4f1a38e03823266ad841fc09",
+        "absolute_error": 8628125.615273654
+      },
+      {
+        "actual": 355000000.0,
+        "predicted": 355176017.76909524,
+        "residual": -176017.76909524202,
+        "source_record_hash": "1ddac701cb2904b23757e22db329853de89cf06360f555ba78228e586a68a44c",
+        "absolute_error": 176017.76909524202
+      },
+      {
+        "actual": 154000000.0,
+        "predicted": 257254795.78252578,
+        "residual": -103254795.78252578,
+        "source_record_hash": "331538db6e21165f2fdac90f64ed40c0b3dc841629a4bf7576a673121118d64e",
+        "absolute_error": 103254795.78252578
+      },
+      {
+        "actual": 210000000.0,
+        "predicted": 211600387.22059718,
+        "residual": -1600387.2205971777,
+        "source_record_hash": "ba127ea6f4f859f76030554d082c4d6b3c7be887c8f1a6ebb1b6bbc5e3c39bd1",
+        "absolute_error": 1600387.2205971777
+      },
+      {
+        "actual": 255000000.0,
+        "predicted": 257028086.19008583,
+        "residual": -2028086.1900858283,
+        "source_record_hash": "f042340a4d3808f50534576e49eb578dbed8e5c5fd1700f5964a5a99543ae35d",
+        "absolute_error": 2028086.1900858283
+      },
+      {
+        "actual": 218000000.0,
+        "predicted": 220198354.40447226,
+        "residual": -2198354.4044722617,
+        "source_record_hash": "7337c454eb2ad3c3f62d9efa8951d88eb30bd191e915fd6c84a62f8f7507c549",
+        "absolute_error": 2198354.4044722617
+      },
+      {
+        "actual": 196000000.0,
+        "predicted": 191344263.69865912,
+        "residual": 4655736.301340878,
+        "source_record_hash": "752a8b3ba1d307c17ad5ad21bf3522e696057cb9c0cc8888b3415afdf1e310ed",
+        "absolute_error": 4655736.301340878
+      },
+      {
+        "actual": 185000000.0,
+        "predicted": 136721615.03939873,
+        "residual": 48278384.96060127,
+        "source_record_hash": "58b63f21ee805d9a80aa78c79596e679d8cd6dfc3caa303d89a4cdf6f1473166",
+        "absolute_error": 48278384.96060127
+      },
+      {
+        "actual": 151000000.0,
+        "predicted": 160149128.42384553,
+        "residual": -9149128.42384553,
+        "source_record_hash": "d3385ae11eff2ee8eafea258d7ee1bf6cffed71d9bb9e17c2df2e5ee096adff8",
+        "absolute_error": 9149128.42384553
+      },
+      {
+        "actual": 261000000.0,
+        "predicted": 235278147.62120932,
+        "residual": 25721852.378790677,
+        "source_record_hash": "f38f741a9ff6d9ca60750cb232682792413f56aaba36856ab7663ec714b75769",
+        "absolute_error": 25721852.378790677
+      },
+      {
+        "actual": 162000000.0,
+        "predicted": 167515437.28216416,
+        "residual": -5515437.282164156,
+        "source_record_hash": "37a18bbd7177b7a8044af7bee702553092d5d4240b51c88aaceb4839916c37b2",
+        "absolute_error": 5515437.282164156
+      },
+      {
+        "actual": 136000000.0,
+        "predicted": 165196109.79229733,
+        "residual": -29196109.792297333,
+        "source_record_hash": "8ceafb6e85c7e64b678322b7d7389adb4ebea5a846096314df25cdac64d7e87a",
+        "absolute_error": 29196109.792297333
+      },
+      {
+        "actual": 213000000.0,
+        "predicted": 220662560.33989275,
+        "residual": -7662560.339892745,
+        "source_record_hash": "d2e56eb182724e0ff78e2e934dbf39be21a658f61ee791ee703a6bac304d3b41",
+        "absolute_error": 7662560.339892745
+      },
+      {
+        "actual": 199000000.0,
+        "predicted": 215032952.53758764,
+        "residual": -16032952.537587643,
+        "source_record_hash": "31d6e8fe6d4d0d7871f029733e356894a3d9e0c2a73795d5360b4c68d1e4b245",
+        "absolute_error": 16032952.537587643
+      },
+      {
+        "actual": 106000000.0,
+        "predicted": 119663501.26974794,
+        "residual": -13663501.269747943,
+        "source_record_hash": "64c1944012deab24d2fe49d97837ae6542df05446e0176786ff92d7403326d92",
+        "absolute_error": 13663501.269747943
+      },
+      {
+        "actual": 224000000.0,
+        "predicted": 243021411.9762725,
+        "residual": -19021411.976272494,
+        "source_record_hash": "0f75fa5a5255c252215d60e71ff882090f0322ae624e17a7c4c3e5124f63a9fa",
+        "absolute_error": 19021411.976272494
+      },
+      {
+        "actual": 139000000.0,
+        "predicted": 136776455.31268072,
+        "residual": 2223544.6873192787,
+        "source_record_hash": "1da3fc04374fc997a6624b67d88e298ccacca11687bf61337c1429cf8fe74dfa",
+        "absolute_error": 2223544.6873192787
+      },
+      {
+        "actual": 102000000.0,
+        "predicted": 103056535.36256938,
+        "residual": -1056535.3625693768,
+        "source_record_hash": "0d06e5f0c1788cada1ab6e68ba42ebffea69733d1f5a31a6ba24401498034d65",
+        "absolute_error": 1056535.3625693768
+      },
+      {
+        "actual": 216000000.0,
+        "predicted": 243735199.83779734,
+        "residual": -27735199.837797344,
+        "source_record_hash": "ba128859ce06646c02f7940df157f8d695c40b43be87cd13f2aad0b9f4d5ac7a",
+        "absolute_error": 27735199.837797344
+      },
+      {
+        "actual": 428000000.0,
+        "predicted": 266191922.49924728,
+        "residual": 161808077.50075272,
+        "source_record_hash": "1fde85f24d055b4d18dc50e31c1620d31949193e5b369705ed634e3de7064a6e",
+        "absolute_error": 161808077.50075272
+      },
+      {
+        "actual": 278000000.0,
+        "predicted": 284069336.3415887,
+        "residual": -6069336.341588676,
+        "source_record_hash": "48f2ee4ad0c15b0cdbf3ba8d2348f7d84aeda7e7f56502e8e52cd435ed611677",
+        "absolute_error": 6069336.341588676
+      },
+      {
+        "actual": 221000000.0,
+        "predicted": 221673722.6602524,
+        "residual": -673722.6602523923,
+        "source_record_hash": "63a2c808bfabd8dea006e010bcb82ff9a956d6d5bb02a626227dbee06387827b",
+        "absolute_error": 673722.6602523923
+      },
+      {
+        "actual": 213000000.0,
+        "predicted": 212767056.0612154,
+        "residual": 232943.9387845993,
+        "source_record_hash": "b6b7ddc6a6a2ed5f8668e1bf47cee5c883a36b7c0dc8d6b0a8191468a39d36e3",
+        "absolute_error": 232943.9387845993
+      },
+      {
+        "actual": 220000000.0,
+        "predicted": 176916961.99754584,
+        "residual": 43083038.00245416,
+        "source_record_hash": "ffb11854af39b22266e7c10fff9cf28888d005ceed0e425384c2672aa801fd5d",
+        "absolute_error": 43083038.00245416
+      },
+      {
+        "actual": 319000000.0,
+        "predicted": 380471959.8848306,
+        "residual": -61471959.884830594,
+        "source_record_hash": "9f52ab1f818110bc23f85707cb43b97f060c5921c0fcf2a77905729985910fce",
+        "absolute_error": 61471959.884830594
+      },
+      {
+        "actual": 143000000.0,
+        "predicted": 157484986.73324567,
+        "residual": -14484986.73324567,
+        "source_record_hash": "8bcebc6217c26022ebaa97b48d50a17460c77be6fd4af5c43ffd2f81b55c9cdb",
+        "absolute_error": 14484986.73324567
+      },
+      {
+        "actual": 146000000.0,
+        "predicted": 141350085.7448019,
+        "residual": 4649914.255198091,
+        "source_record_hash": "c2dbb511c576ab7b2691f5a49b314a7a8ddbd90a160d2e61c670820d9bde1b96",
+        "absolute_error": 4649914.255198091
+      },
+      {
+        "actual": 110000000.0,
+        "predicted": 103248189.61907472,
+        "residual": 6751810.380925283,
+        "source_record_hash": "2d179c40b62f2f1470708ab1cc67de0e642cf967a71456fb8d86b37fa1a5ed4e",
+        "absolute_error": 6751810.380925283
+      },
+      {
+        "actual": 203000000.0,
+        "predicted": 200981517.46556333,
+        "residual": 2018482.534436673,
+        "source_record_hash": "4d532f1d248869d90e21f0c6884f60db2442bfc32182816487823afd86486e3e",
+        "absolute_error": 2018482.534436673
+      },
+      {
+        "actual": 181000000.0,
+        "predicted": 180675730.79815707,
+        "residual": 324269.2018429339,
+        "source_record_hash": "acd763008ed318eafec00dac1f80fad11a7bbe12b20d49441e5bf14b95cb12e2",
+        "absolute_error": 324269.2018429339
+      },
+      {
+        "actual": 212000000.0,
+        "predicted": 212874433.51900274,
+        "residual": -874433.5190027356,
+        "source_record_hash": "dd0f698c96514be1106f7214b64c431ed25287fca29ae422a156427201dd5220",
+        "absolute_error": 874433.5190027356
+      },
+      {
+        "actual": 163000000.0,
+        "predicted": 157925455.85178027,
+        "residual": 5074544.148219734,
+        "source_record_hash": "0b59e597e8483385dcdef6855bb92ba508466e995622d12cabc63dfa43c509c2",
+        "absolute_error": 5074544.148219734
+      },
+      {
+        "actual": 186000000.0,
+        "predicted": 205647393.70916677,
+        "residual": -19647393.709166765,
+        "source_record_hash": "d675f9ec5efab8aa8b2c47bfc702351620e5091b6f1e716bbb96be4a8f073602",
+        "absolute_error": 19647393.709166765
+      },
+      {
+        "actual": 183000000.0,
+        "predicted": 197494494.61918366,
+        "residual": -14494494.61918366,
+        "source_record_hash": "46c50844c0c56cbc4d6605024dd6da37ce723aa03dd412fd60f937365b1dda9e",
+        "absolute_error": 14494494.61918366
+      },
+      {
+        "actual": 251000000.0,
+        "predicted": 252501557.82092333,
+        "residual": -1501557.8209233284,
+        "source_record_hash": "ae42ff9268c8a436f3747d75c9ecfc6d7aae6dc11a20744127bb4b9b6398fc94",
+        "absolute_error": 1501557.8209233284
+      },
+      {
+        "actual": 158000000.0,
+        "predicted": 115670894.05408308,
+        "residual": 42329105.94591692,
+        "source_record_hash": "5fb9529ba64faf6ff0256c74b434a43411927a4e336f9d552a88041b4d479d22",
+        "absolute_error": 42329105.94591692
+      },
+      {
+        "actual": 278000000.0,
+        "predicted": 235974445.34265098,
+        "residual": 42025554.65734902,
+        "source_record_hash": "d8e2a7a33dd82fee7333bbd5351dd27d286eddebd4f5c9c423ee6b7c45b32172",
+        "absolute_error": 42025554.65734902
+      },
+      {
+        "actual": 156000000.0,
+        "predicted": 230600302.16080225,
+        "residual": -74600302.16080225,
+        "source_record_hash": "8c810cd2793d1026c8ce2cc64f0bb7cad557a1e88a3087285edf01e21a64000b",
+        "absolute_error": 74600302.16080225
+      },
+      {
+        "actual": 158000000.0,
+        "predicted": 156024197.1823752,
+        "residual": 1975802.8176248074,
+        "source_record_hash": "fb506e6128d0ac510ff52169b361390ebac6c38ef081e5918d6f075eae12ddc3",
+        "absolute_error": 1975802.8176248074
+      },
+      {
+        "actual": 124000000.0,
+        "predicted": 120730734.8908127,
+        "residual": 3269265.109187305,
+        "source_record_hash": "c5c74d6272fb3bfe93739737766a78fee67f456dd9ce9c5c922134bc6b5fc652",
+        "absolute_error": 3269265.109187305
+      },
+      {
+        "actual": 126000000.0,
+        "predicted": 125508701.47570336,
+        "residual": 491298.52429664135,
+        "source_record_hash": "6e4b7f78e8b560aaf2785ea99e2de8cac13857963894478c6cc668f0f69fdc1d",
+        "absolute_error": 491298.52429664135
+      },
+      {
+        "actual": 542000000.0,
+        "predicted": 251732982.9151762,
+        "residual": 290267017.0848238,
+        "source_record_hash": "9532cda312bba982cddde09c8dfcb12f01ce02e8b6199ea6762541b62082d4e2",
+        "absolute_error": 290267017.0848238
+      },
+      {
+        "actual": 205000000.0,
+        "predicted": 212479460.94202733,
+        "residual": -7479460.94202733,
+        "source_record_hash": "de19c8490f6fbd4862dab5722e53eda49277ec64ce3666168187d355e6464eb0",
+        "absolute_error": 7479460.94202733
+      },
+      {
+        "actual": 145000000.0,
+        "predicted": 139212287.14035404,
+        "residual": 5787712.859645963,
+        "source_record_hash": "d31b6fd6bd54afee904486041e1bab9f4ff06bba9b7a8fd8ad34d30da93236a0",
+        "absolute_error": 5787712.859645963
+      },
+      {
+        "actual": 204000000.0,
+        "predicted": 165750578.81425625,
+        "residual": 38249421.18574375,
+        "source_record_hash": "e0d8bcdf2f2fa64a1c36a94646ee05b45db320d9cdde24616e63cb1eedfdac58",
+        "absolute_error": 38249421.18574375
+      },
+      {
+        "actual": 203000000.0,
+        "predicted": 205273876.8208143,
+        "residual": -2273876.8208143115,
+        "source_record_hash": "0c4c7f5b6b009158414bd1074b932badac61adb7968662ce56d1e3bbc9c3a611",
+        "absolute_error": 2273876.8208143115
+      },
+      {
+        "actual": 211000000.0,
+        "predicted": 205391940.5380311,
+        "residual": 5608059.461968899,
+        "source_record_hash": "2d8a8749fc448afc33c4dec3c2488f020ed26d866adb99626089c49325081c49",
+        "absolute_error": 5608059.461968899
+      },
+      {
+        "actual": 124000000.0,
+        "predicted": 100321615.72700901,
+        "residual": 23678384.272990987,
+        "source_record_hash": "cdf1d1f0acd694417f313de3e07da82842c3e38f060ff5036e109e906037ff2c",
+        "absolute_error": 23678384.272990987
+      },
+      {
+        "actual": 217000000.0,
+        "predicted": 208057539.4435013,
+        "residual": 8942460.556498706,
+        "source_record_hash": "264cad314ce1f09e547a6a992e52526023a8ac53fd21da34f83313c896d427dc",
+        "absolute_error": 8942460.556498706
+      },
+      {
+        "actual": 190000000.0,
+        "predicted": 190427740.2044055,
+        "residual": -427740.2044054866,
+        "source_record_hash": "7ce7aff01b0b86275c21c905c371f6e6d575eea788f4b115111500ae9ca90f30",
+        "absolute_error": 427740.2044054866
+      },
+      {
+        "actual": 177000000.0,
+        "predicted": 188114870.50202417,
+        "residual": -11114870.502024174,
+        "source_record_hash": "b5f0abee20e38169e0c26e4ba20cb26750d9388a24312e1fb6017e8d8c850fca",
+        "absolute_error": 11114870.502024174
+      },
+      {
+        "actual": 209000000.0,
+        "predicted": 202777165.47354525,
+        "residual": 6222834.526454747,
+        "source_record_hash": "6a8f6c1227e3e10bda8d1b82c9d16c00d3e82c24038038e334b9742c53259ecc",
+        "absolute_error": 6222834.526454747
+      },
+      {
+        "actual": 137000000.0,
+        "predicted": 125249558.33745438,
+        "residual": 11750441.662545621,
+        "source_record_hash": "b096e94f4a578454d51fd2e374fe530bd3af4c4e65556890d62a9d9debbc2737",
+        "absolute_error": 11750441.662545621
+      },
+      {
+        "actual": 148000000.0,
+        "predicted": 146127462.72884014,
+        "residual": 1872537.2711598575,
+        "source_record_hash": "41002e9e2390df01ea26b4a65a03ee3a9eee2a64a23be102155cc2fe9c0b3685",
+        "absolute_error": 1872537.2711598575
+      },
+      {
+        "actual": 160000000.0,
+        "predicted": 162466215.26294225,
+        "residual": -2466215.2629422545,
+        "source_record_hash": "fa5c8d9a846ee5f7d6b18df39e67ade52d06b91a411d8c5388892f5ae8ab6c37",
+        "absolute_error": 2466215.2629422545
+      },
+      {
+        "actual": 175000000.0,
+        "predicted": 167013683.8465985,
+        "residual": 7986316.153401494,
+        "source_record_hash": "c98640954cbaedf2f9282bbecbe04992a8a16da982b1f8c7b29ee5c3d31ef308",
+        "absolute_error": 7986316.153401494
+      },
+      {
+        "actual": 212000000.0,
+        "predicted": 207721128.1797346,
+        "residual": 4278871.820265412,
+        "source_record_hash": "d38839c209ca2b2a637ac596006cd3d9ceb720020f38ae704ba4a07f8667b9ae",
+        "absolute_error": 4278871.820265412
+      },
+      {
+        "actual": 212000000.0,
+        "predicted": 207547532.90237704,
+        "residual": 4452467.097622961,
+        "source_record_hash": "47cc6e9c807c5e740bd150865fd655c381d34eb03bca56581478eaf197ff4b96",
+        "absolute_error": 4452467.097622961
+      },
+      {
+        "actual": 256000000.0,
+        "predicted": 228634351.7834575,
+        "residual": 27365648.216542512,
+        "source_record_hash": "d856a7bf924e01730c8330608f7d0501238a26577112b0aabbca45643f2b1b05",
+        "absolute_error": 27365648.216542512
+      },
+      {
+        "actual": 124000000.0,
+        "predicted": 137465370.4850121,
+        "residual": -13465370.485012114,
+        "source_record_hash": "5f076a75857af4734bcd097161e69546e2bcf1749773cbab925a9cc28baf4649",
+        "absolute_error": 13465370.485012114
+      },
+      {
+        "actual": 186000000.0,
+        "predicted": 181696577.7233645,
+        "residual": 4303422.276635498,
+        "source_record_hash": "716db7f542f2b52e62102ac124cfd47cfbef4c525cb8047cbdaaf6257326c880",
+        "absolute_error": 4303422.276635498
+      },
+      {
+        "actual": 210000000.0,
+        "predicted": 206487254.5187648,
+        "residual": 3512745.481235206,
+        "source_record_hash": "4f9be7776dbbf740862a5be85f2ad1d74d9e075f16bff9c27966622d9a929cb6",
+        "absolute_error": 3512745.481235206
+      },
+      {
+        "actual": 78000000.0,
+        "predicted": 81854133.07137224,
+        "residual": -3854133.071372241,
+        "source_record_hash": "99b0b6ff65f27724b2b37611947504f8d0f6892d54d3d2e43f52790620d03f60",
+        "absolute_error": 3854133.071372241
+      },
+      {
+        "actual": 210000000.0,
+        "predicted": 210379093.05146208,
+        "residual": -379093.05146208405,
+        "source_record_hash": "63838e505c92b2baf29a83cf08064fb3dd84c1d5b342a0ffd23de93f6ec86273",
+        "absolute_error": 379093.05146208405
+      },
+      {
+        "actual": 179000000.0,
+        "predicted": 202997728.31981075,
+        "residual": -23997728.319810748,
+        "source_record_hash": "11c80a86af1ff1c2d6e0964521b2804da59017659526e87270fa719bec828d66",
+        "absolute_error": 23997728.319810748
+      },
+      {
+        "actual": 187000000.0,
+        "predicted": 199629111.90730175,
+        "residual": -12629111.907301754,
+        "source_record_hash": "b1f59e69ca3c2ca389de54dbb8e3c9f229af77dc64d7f9a5720186680df9188c",
+        "absolute_error": 12629111.907301754
+      },
+      {
+        "actual": 258000000.0,
+        "predicted": 269507865.8114967,
+        "residual": -11507865.811496675,
+        "source_record_hash": "4929de86153e26ffadf39a0ddf7b5dfe7855d0a5d17965c36701254aab6ad3c1",
+        "absolute_error": 11507865.811496675
+      },
+      {
+        "actual": 195000000.0,
+        "predicted": 204529085.07189047,
+        "residual": -9529085.071890473,
+        "source_record_hash": "0aa9a58004dc2d45bee10be21062c2ff13df007222189014350e1f375d3dab18",
+        "absolute_error": 9529085.071890473
+      },
+      {
+        "actual": 136000000.0,
+        "predicted": 139751523.30937767,
+        "residual": -3751523.3093776703,
+        "source_record_hash": "415b7f9a5c049b6ba84915346f31b4ca8b74a8d035870fc609e1bf6e26fdc881",
+        "absolute_error": 3751523.3093776703
+      },
+      {
+        "actual": 122000000.0,
+        "predicted": 117502917.83899038,
+        "residual": 4497082.161009625,
+        "source_record_hash": "321bd43bef225ef7be5075d37900bdc1da1544933f2819e0b337b12d2458635a",
+        "absolute_error": 4497082.161009625
+      },
+      {
+        "actual": 160000000.0,
+        "predicted": 185525336.02735752,
+        "residual": -25525336.02735752,
+        "source_record_hash": "a25bb1ca8925739a40b48886cc4c59bba0ba0f9f8f937584c13abbdb67fe3072",
+        "absolute_error": 25525336.02735752
+      },
+      {
+        "actual": 113000000.0,
+        "predicted": 101617986.64170519,
+        "residual": 11382013.358294815,
+        "source_record_hash": "13721de291aefaf44d093cdfd3c4e8c9216f25e78753275e606b4d0aa4dcbc48",
+        "absolute_error": 11382013.358294815
+      },
+      {
+        "actual": 234000000.0,
+        "predicted": 212435589.4244831,
+        "residual": 21564410.57551691,
+        "source_record_hash": "5d9420c8b86b7c5a5379c8d367b0386d06796b2c209cd6f1a149b34a18ab9121",
+        "absolute_error": 21564410.57551691
+      },
+      {
+        "actual": 99000000.0,
+        "predicted": 95234520.97217585,
+        "residual": 3765479.0278241485,
+        "source_record_hash": "f8108109afada4b10ab6567dd230fb29adf546c97b937a72cddb6fe3a145112e",
+        "absolute_error": 3765479.0278241485
+      },
+      {
+        "actual": 178000000.0,
+        "predicted": 169694478.11132506,
+        "residual": 8305521.888674945,
+        "source_record_hash": "6e5ee85dddb2b72e82149eca0690a4ff5f8ee90c65416af9d7a5d73bb7d1a422",
+        "absolute_error": 8305521.888674945
+      },
+      {
+        "actual": 219000000.0,
+        "predicted": 236956437.34338194,
+        "residual": -17956437.34338194,
+        "source_record_hash": "b4c1747764e803e52fa4409d05cc183da7b69de4da7922ad232ac95dca69fb43",
+        "absolute_error": 17956437.34338194
+      },
+      {
+        "actual": 141000000.0,
+        "predicted": 134958316.0327814,
+        "residual": 6041683.967218608,
+        "source_record_hash": "3090a8a9b117c420c5392bcb6e63f6c45fbbbdd8c86e126f3eb281e125191919",
+        "absolute_error": 6041683.967218608
+      },
+      {
+        "actual": 164000000.0,
+        "predicted": 167598786.62220535,
+        "residual": -3598786.622205347,
+        "source_record_hash": "981db6cc1ba0ed0206e361f32825e362139b160ee4b4182642915637dff0f534",
+        "absolute_error": 3598786.622205347
+      },
+      {
+        "actual": 264000000.0,
+        "predicted": 248585991.37914464,
+        "residual": 15414008.620855361,
+        "source_record_hash": "760274e60657bbae680501f2eaca44de93d7b47afe7a3dafd5cc13fa4d5dcc9b",
+        "absolute_error": 15414008.620855361
+      },
+      {
+        "actual": 340000000.0,
+        "predicted": 208068253.48082492,
+        "residual": 131931746.51917508,
+        "source_record_hash": "0038324474645b4400533e07eb1ddbb3ca47425f1f80894e3cfd36edd6242888",
+        "absolute_error": 131931746.51917508
+      },
+      {
+        "actual": 222000000.0,
+        "predicted": 224150855.34320533,
+        "residual": -2150855.3432053328,
+        "source_record_hash": "7d864073aee902e001944e858dff2f47259c8dca68f91074770a840bf182ca65",
+        "absolute_error": 2150855.3432053328
+      },
+      {
+        "actual": 187000000.0,
+        "predicted": 207722132.6896131,
+        "residual": -20722132.689613104,
+        "source_record_hash": "b2fc90606422f306a7b9e23f169f976ba1757df5215f5614b19d84c6128a0959",
+        "absolute_error": 20722132.689613104
+      },
+      {
+        "actual": 129000000.0,
+        "predicted": 156063391.85158202,
+        "residual": -27063391.85158202,
+        "source_record_hash": "cbe63f1145b2b7caa4b2ad7fd5acb2a28674bf71825a4a6ae07d41f081061a7c",
+        "absolute_error": 27063391.85158202
+      },
+      {
+        "actual": 163000000.0,
+        "predicted": 171861893.662469,
+        "residual": -8861893.662469,
+        "source_record_hash": "8f22ff646501d3dfcd1037f2eecb0f765bd17e3efeca87a1beae7c2a4f4e79de",
+        "absolute_error": 8861893.662469
+      },
+      {
+        "actual": 142000000.0,
+        "predicted": 140531277.88337088,
+        "residual": 1468722.1166291237,
+        "source_record_hash": "6114856cbb6d9f1763c8ce6f21b2c468639700b071566a1e6238a9ebe14aba0f",
+        "absolute_error": 1468722.1166291237
+      },
+      {
+        "actual": 122000000.0,
+        "predicted": 112107225.34766139,
+        "residual": 9892774.65233861,
+        "source_record_hash": "183efba0e549fa05e21a9b5b8d0a0550fcc896f0901d850d5ec6cf3475613828",
+        "absolute_error": 9892774.65233861
+      },
+      {
+        "actual": 278000000.0,
+        "predicted": 276741324.7830793,
+        "residual": 1258675.2169206738,
+        "source_record_hash": "f02f7bf2b5f34750b5475045823ac6cc9db051144d27f1dbb424e5c7424d75c7",
+        "absolute_error": 1258675.2169206738
+      },
+      {
+        "actual": 102000000.0,
+        "predicted": 155330610.01259062,
+        "residual": -53330610.01259062,
+        "source_record_hash": "d45e71c74967c7170c864ad3aa48d0b8a76007b6f573939227a4281dacb27919",
+        "absolute_error": 53330610.01259062
+      },
+      {
+        "actual": 191000000.0,
+        "predicted": 198101662.86947465,
+        "residual": -7101662.869474649,
+        "source_record_hash": "b754e115fc7b65435ce9433a1730baba3a5f07aa41146571d032b24f90048a86",
+        "absolute_error": 7101662.869474649
+      },
+      {
+        "actual": 210000000.0,
+        "predicted": 220178861.14473394,
+        "residual": -10178861.144733936,
+        "source_record_hash": "78b9063aabd14b791260bf982437e2600fb58be0398521550bc1b4163e1839bc",
+        "absolute_error": 10178861.144733936
+      },
+      {
+        "actual": 149000000.0,
+        "predicted": 134764329.08773395,
+        "residual": 14235670.912266046,
+        "source_record_hash": "cf841e342cbee1068ec856cf10795570fdbd7e1ec251cb2656b6e953a15bd041",
+        "absolute_error": 14235670.912266046
+      }
+    ],
+    "residual_histogram": [
+      {
+        "lower": -103254795.78252578,
+        "upper": -83578705.13915831,
+        "count": 1
+      },
+      {
+        "lower": -83578705.13915831,
+        "upper": -63902614.495790824,
+        "count": 2
+      },
+      {
+        "lower": -63902614.495790824,
+        "upper": -44226523.85242335,
+        "count": 3
+      },
+      {
+        "lower": -44226523.85242335,
+        "upper": -24550433.20905587,
+        "count": 4
+      },
+      {
+        "lower": -24550433.20905587,
+        "upper": -4874342.565688401,
+        "count": 26
+      },
+      {
+        "lower": -4874342.565688401,
+        "upper": 14801748.077679083,
+        "count": 64
+      },
+      {
+        "lower": 14801748.077679083,
+        "upper": 34477838.72104657,
+        "count": 12
+      },
+      {
+        "lower": 34477838.72104657,
+        "upper": 54153929.364414036,
+        "count": 5
+      },
+      {
+        "lower": 54153929.364414036,
+        "upper": 73830020.0077815,
+        "count": 0
+      },
+      {
+        "lower": 73830020.0077815,
+        "upper": 93506110.65114897,
+        "count": 2
+      },
+      {
+        "lower": 93506110.65114897,
+        "upper": 113182201.29451647,
+        "count": 0
+      },
+      {
+        "lower": 113182201.29451647,
+        "upper": 132858291.93788394,
+        "count": 1
+      },
+      {
+        "lower": 132858291.93788394,
+        "upper": 152534382.5812514,
+        "count": 0
+      },
+      {
+        "lower": 152534382.5812514,
+        "upper": 172210473.2246189,
+        "count": 1
+      },
+      {
+        "lower": 172210473.2246189,
+        "upper": 191886563.86798638,
+        "count": 0
+      },
+      {
+        "lower": 191886563.86798638,
+        "upper": 211562654.51135385,
+        "count": 0
+      },
+      {
+        "lower": 211562654.51135385,
+        "upper": 231238745.15472132,
+        "count": 0
+      },
+      {
+        "lower": 231238745.15472132,
+        "upper": 250914835.7980888,
+        "count": 0
+      },
+      {
+        "lower": 250914835.7980888,
+        "upper": 270590926.44145626,
+        "count": 0
+      },
+      {
+        "lower": 270590926.44145626,
+        "upper": 290267017.0848238,
+        "count": 1
+      }
+    ],
+    "negative_predictions": 0,
+    "absolute_error_quantiles": {
+      "0.5": 8745009.638871327,
+      "0.9": 43007644.79680044,
+      "0.95": 77172196.8618192
+    },
+    "residual_fitted_abs_correlation": 0.257939380510193,
+    "by_brand": {
+      "Daihatsu": {
+        "r2": 0.6727431575907117,
+        "mae": 16298917.794617932,
+        "rmse": 23616925.680872735
+      },
+      "Honda": {
+        "r2": 0.8792727948540721,
+        "mae": 12217908.779279912,
+        "rmse": 18896864.159567542
+      },
+      "Mitsubishi": {
+        "r2": 0.4637482095774933,
+        "mae": 18417960.77822829,
+        "rmse": 45057450.75047614
+      },
+      "Nissan": {
+        "r2": 0.7412189741554178,
+        "mae": 9046404.109809374,
+        "rmse": 12746143.169507964
+      },
+      "Suzuki": {
+        "r2": 0.5213699110827558,
+        "mae": 12775757.515712954,
+        "rmse": 18057768.352203492
+      },
+      "Toyota": {
+        "r2": 0.4791313744550916,
+        "mae": 34729222.60563588,
+        "rmse": 68586282.63086782
+      }
+    },
+    "design_matrix": {
+      "columns": 125,
+      "rank": 122,
+      "condition_number": 3.938033499889858e+16
+    },
+    "model_comparison": [
+      {
+        "configuration": "basic",
+        "features": [
+          "brand",
+          "production_year",
+          "mileage",
+          "transmission"
+        ],
+        "validation_r2": 0.26789311494926066,
+        "validation_mae": 40079074.03401133,
+        "validation_rmse": 55610521.8012387
+      },
+      {
+        "configuration": "extended",
+        "features": [
+          "brand",
+          "production_year",
+          "mileage",
+          "transmission",
+          "model",
+          "location",
+          "rear_camera",
+          "sun_roof",
+          "auto_retract_mirror",
+          "electric_parking_brake",
+          "map_navigator",
+          "vehicle_stability_control",
+          "keyless_push_start",
+          "sports_mode",
+          "camera_360_view",
+          "power_sliding_door",
+          "auto_cruise_control"
+        ],
+        "validation_r2": 0.5462121623979362,
+        "validation_mae": 25540100.966822114,
+        "validation_rmse": 43400569.40196788
+      }
+    ],
+    "prediction_samples": [
+      {
+        "actual": 78000000.0,
+        "predicted": 81854133.07137224,
+        "residual": -3854133.071372241,
+        "source_record_hash": "99b0b6ff65f27724b2b37611947504f8d0f6892d54d3d2e43f52790620d03f60",
+        "absolute_error": 3854133.071372241,
+        "input": {
+          "brand": "Datsun",
+          "production_year": 2016,
+          "mileage": 24909,
+          "transmission": "Manual",
+          "model": "GO+ PANCA T 1.2",
+          "location": "Unknown",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 0,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 116000000.0,
+        "predicted": 104837908.27718064,
+        "residual": 11162091.722819358,
+        "source_record_hash": "61984e5ee4f41925f0e6f8406c91ea886f319566259d8c738a2170f2189bcc09",
+        "absolute_error": 11162091.722819358,
+        "input": {
+          "brand": "Daihatsu",
+          "production_year": 2018,
+          "mileage": 6011,
+          "transmission": "Manual",
+          "model": "AYLA R DLX 1.2",
+          "location": "Bogor",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 0,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 141000000.0,
+        "predicted": 134958316.0327814,
+        "residual": 6041683.967218608,
+        "source_record_hash": "3090a8a9b117c420c5392bcb6e63f6c45fbbbdd8c86e126f3eb281e125191919",
+        "absolute_error": 6041683.967218608,
+        "input": {
+          "brand": "Honda",
+          "production_year": 2019,
+          "mileage": 16469,
+          "transmission": "Manual",
+          "model": "BRIO SATYA E 1.2",
+          "location": "Bekasi",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 0,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 158000000.0,
+        "predicted": 115670894.05408308,
+        "residual": 42329105.94591692,
+        "source_record_hash": "5fb9529ba64faf6ff0256c74b434a43411927a4e336f9d552a88041b4d479d22",
+        "absolute_error": 42329105.94591692,
+        "input": {
+          "brand": "Suzuki",
+          "production_year": 2016,
+          "mileage": 95539,
+          "transmission": "Automatic",
+          "model": "ERTIGA DREZA GS 1.4",
+          "location": "Bogor",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 176000000.0,
+        "predicted": 169450798.56745714,
+        "residual": 6549201.4325428605,
+        "source_record_hash": "71d0f280984c77ff226904daf0bb01bf93ce8511d6568c3a1f1ac0788b4a17a9",
+        "absolute_error": 6549201.4325428605,
+        "input": {
+          "brand": "Suzuki",
+          "production_year": 2019,
+          "mileage": 72458,
+          "transmission": "Automatic",
+          "model": "BALENO HATCHBACK 1.4",
+          "location": "Jakarta Timur",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 1,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 196000000.0,
+        "predicted": 191344263.69865912,
+        "residual": 4655736.301340878,
+        "source_record_hash": "752a8b3ba1d307c17ad5ad21bf3522e696057cb9c0cc8888b3415afdf1e310ed",
+        "absolute_error": 4655736.301340878,
+        "input": {
+          "brand": "Suzuki",
+          "production_year": 2019,
+          "mileage": 78472,
+          "transmission": "Automatic",
+          "model": "ERTIGA SPORT GT 1.5",
+          "location": "Tangerang Selatan",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 1,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 210000000.0,
+        "predicted": 220178861.14473394,
+        "residual": -10178861.144733936,
+        "source_record_hash": "78b9063aabd14b791260bf982437e2600fb58be0398521550bc1b4163e1839bc",
+        "absolute_error": 10178861.144733936,
+        "input": {
+          "brand": "Toyota",
+          "production_year": 2018,
+          "mileage": 81269,
+          "transmission": "Automatic",
+          "model": "RUSH S TRD SPORTIVO 1.5",
+          "location": "Jakarta Selatan",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 1,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 220000000.0,
+        "predicted": 176916961.99754584,
+        "residual": 43083038.00245416,
+        "source_record_hash": "ffb11854af39b22266e7c10fff9cf28888d005ceed0e425384c2672aa801fd5d",
+        "absolute_error": 43083038.00245416,
+        "input": {
+          "brand": "Wuling",
+          "production_year": 2021,
+          "mileage": 39239,
+          "transmission": "Automatic",
+          "model": "ALMAZ S+T SMART ENJOY 1.5",
+          "location": "Tangerang Selatan",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 1,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 257000000.0,
+        "predicted": 250814168.15410277,
+        "residual": 6185831.8458972275,
+        "source_record_hash": "14f44d51c61814a3a6c060e3e176708472ceedd6a5a343742b540f52eb59590e",
+        "absolute_error": 6185831.8458972275,
+        "input": {
+          "brand": "Honda",
+          "production_year": 2018,
+          "mileage": 83286,
+          "transmission": "Automatic",
+          "model": "HR-V SE 1.5",
+          "location": "Tangerang Selatan",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 542000000.0,
+        "predicted": 251732982.9151762,
+        "residual": 290267017.0848238,
+        "source_record_hash": "9532cda312bba982cddde09c8dfcb12f01ce02e8b6199ea6762541b62082d4e2",
+        "absolute_error": 290267017.0848238,
+        "input": {
+          "brand": "Toyota",
+          "production_year": 2022,
+          "mileage": 15713,
+          "transmission": "Automatic",
+          "model": "FORTUNER VRZ GR SPORT 2.8",
+          "location": "Jakarta Timur",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      },
+      {
+        "actual": 254000000.0,
+        "predicted": 253959281.6847192,
+        "residual": 40718.3152807951,
+        "source_record_hash": "3ddae104750369ab97115154700babe6dfe92b9bd59e41d6dee66369986bab50",
+        "absolute_error": 40718.3152807951,
+        "input": {
+          "brand": "Honda",
+          "production_year": 2018,
+          "mileage": 62209,
+          "transmission": "Automatic",
+          "model": "HR-V SE 1.5",
+          "location": "Bekasi",
+          "rear_camera": 0,
+          "sun_roof": 0,
+          "auto_retract_mirror": 1,
+          "electric_parking_brake": 0,
+          "map_navigator": 0,
+          "vehicle_stability_control": 0,
+          "keyless_push_start": 0,
+          "sports_mode": 0,
+          "camera_360_view": 0,
+          "power_sliding_door": 0,
+          "auto_cruise_control": 0
+        },
+        "selection": "price_spread_and_error_extremes"
+      }
+    ],
+    "version": "1.0.0-e527aa3503cf"
+  }
+}
