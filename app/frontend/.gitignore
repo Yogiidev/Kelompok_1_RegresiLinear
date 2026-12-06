@@ -1,6 +1,1 @@
-node_modules/
-.svelte-kit/
-build/
-.env
-.env.*
-!.env.example
+# Pengecualian mengikuti .gitignore di root proyek.

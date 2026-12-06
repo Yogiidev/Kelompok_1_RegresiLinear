@@ -107,7 +107,6 @@ Kelompok_1_RegresiLinear/
 │   │   └── response.py
 │   ├── __init__.py
 │   ├── main.py
-│   ├── requirements-lock.txt
 │   └── requirements.txt
 ├── database/
 │   ├── migrations/
@@ -137,7 +136,7 @@ Kelompok_1_RegresiLinear/
 └── alembic.ini
 ```
 
-`.env`, `.venv/`, dan `app/frontend/node_modules/` dipakai lokal dan dikecualikan dari arsip pengumpulan source. Folder `__pycache__/` dan `app/frontend/build/` adalah hasil proses yang dapat dibuat ulang. Folder `app/frontend/.svelte-kit/` dipakai SvelteKit saat berjalan; hapus hanya setelah server frontend berhenti. Frontend Svelte tersedia pada app/frontend; panduan menjalankannya ada pada bagian integrasi frontend di bawah.
+Git mengecualikan folder `.venv/`, `venv/`, dan `node_modules/` yang berisi dependensi terpasang. File `app/requirements.txt`, `app/frontend/package.json`, dan `app/frontend/package-lock.json` tetap disertakan untuk pemasangan ulang melalui pip dan npm. File `.env` serta hasil build dan cache dapat disertakan saat `git add`. Folder `__pycache__/` dan `app/frontend/build/` adalah hasil proses yang dapat dibuat ulang. Folder `app/frontend/.svelte-kit/` dipakai SvelteKit saat berjalan; hapus hanya setelah server frontend berhenti. Frontend Svelte tersedia pada app/frontend; panduan menjalankannya ada pada bagian integrasi frontend di bawah.
 
 ## Instalasi dari awal
 
@@ -147,11 +146,11 @@ Environment yang tersedia menggunakan Windows, Python 3.15.2, dan MySQL 8.0.30. 
 cd "D:\Semester 7\Data Science\Kelompok_1_RegresiLinear"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r app/requirements-lock.txt
+python -m pip install -r app/requirements.txt
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-`app/requirements.txt` memuat dependency langsung; lock merekam versi environment. Kompatibilitas PKL bergantung pada versi Scikit-learn/Joblib yang sesuai metadata. Linux/macOS memakai `source .venv/bin/activate` untuk aktivasi.
+`app/requirements.txt` memuat seluruh dependency Python beserta versi pasti yang digunakan environment, termasuk dependency transitif. Paket khusus Windows memakai penanda platform. Kompatibilitas PKL bergantung pada versi Scikit-learn/Joblib yang sesuai metadata. Linux/macOS memakai `source .venv/bin/activate` untuk aktivasi.
 
 Isi `.env` sesuai instalasi. `.env.example` menggunakan placeholder password. Konfigurasi lokal yang sudah tersedia memakai `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_USER=root`, `DB_PASSWORD=` kosong, dan `DB_NAME=autovalue_db`. Pertahankan `.env` yang sudah benar. Jangan menyalin placeholder sebagai password aktual. `APP_NAME`, `APP_HOST`, dan `APP_PORT` dipakai entry point backend; CORS memakai `CORS_ORIGINS`.
 

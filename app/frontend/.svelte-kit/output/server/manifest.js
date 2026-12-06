@@ -1,0 +1,101 @@
+export const manifest = (() => {
+function __memo(fn) {
+	let value;
+	return () => value ??= (value = fn());
+}
+
+return {
+	app_dir: "_app",
+	app_path: "_app",
+	assets: new Set(["brand/logo.svg","favicon.svg"]),
+	mime_types: {".svg":"image/svg+xml"},
+	client: {start:"_app/immutable/entry/start.Qeq5-nx7.js",app:"_app/immutable/entry/app.Ctxf2QPv.js",imports:["_app/immutable/entry/start.Qeq5-nx7.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/DUTjbZNf.js","_app/immutable/chunks/MAkN6nft.js","_app/immutable/chunks/Bz9U_RDI.js","_app/immutable/chunks/DhdhMIB1.js","_app/immutable/chunks/B-r0Ogrz.js","_app/immutable/entry/app.Ctxf2QPv.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+	
+	nodes: [
+		__memo(() => import('./nodes/0.js')),
+		__memo(() => import('./nodes/1.js')),
+		__memo(() => import('./nodes/2.js')),
+		__memo(() => import('./nodes/3.js')),
+		__memo(() => import('./nodes/4.js')),
+		__memo(() => import('./nodes/5.js')),
+		__memo(() => import('./nodes/6.js')),
+		__memo(() => import('./nodes/7.js')),
+		__memo(() => import('./nodes/8.js')),
+		__memo(() => import('./nodes/9.js')),
+		__memo(() => import('./nodes/10.js'))
+	],
+	remotes: {
+		
+	},
+	routes: [
+		{
+			id: "/",
+			pattern: /^\/$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 2 },
+			endpoint: null
+		},
+		{
+			id: "/cars",
+			pattern: /^\/cars\/?$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 3 },
+			endpoint: null
+		},
+		{
+			id: "/cars/[id]",
+			pattern: /^\/cars\/([^/]+?)\/?$/,
+			params: [{"name":"id","optional":false,"rest":false,"chained":false}],
+			page: { layouts: [0,], errors: [1,], leaf: 4 },
+			endpoint: null
+		},
+		{
+			id: "/comparison",
+			pattern: /^\/comparison\/?$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 5 },
+			endpoint: null
+		},
+		{
+			id: "/history",
+			pattern: /^\/history\/?$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 6 },
+			endpoint: null
+		},
+		{
+			id: "/history/[id]",
+			pattern: /^\/history\/([^/]+?)\/?$/,
+			params: [{"name":"id","optional":false,"rest":false,"chained":false}],
+			page: { layouts: [0,], errors: [1,], leaf: 7 },
+			endpoint: null
+		},
+		{
+			id: "/model",
+			pattern: /^\/model\/?$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 8 },
+			endpoint: null
+		},
+		{
+			id: "/prediction",
+			pattern: /^\/prediction\/?$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 9 },
+			endpoint: null
+		},
+		{
+			id: "/simulation",
+			pattern: /^\/simulation\/?$/,
+			params: [],
+			page: { layouts: [0,], errors: [1,], leaf: 10 },
+			endpoint: null
+		}
+	],
+	prerendered_routes: new Set([]),
+	matchers: async () => {
+		return {};
+	},
+	server_assets: {}
+}
+})();

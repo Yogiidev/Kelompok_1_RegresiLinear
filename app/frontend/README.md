@@ -143,7 +143,7 @@ app/frontend/
 └── README.md
 ```
 
-node_modules/, .svelte-kit/, build/, dan .env adalah keluaran atau konfigurasi lokal yang diabaikan Git. Pertahankan node_modules/ dan .env agar aplikasi siap dijalankan. build/ dapat dibuat ulang; hapus .svelte-kit/ hanya ketika server frontend berhenti. Subkomponen UI berasal dari shadcn-svelte dan hanya menyertakan komponen yang dipakai aplikasi beserta dependensinya.
+Git mengecualikan folder .venv/, venv/, dan node_modules/. Dependensi frontend dipasang ulang dengan npm ci dari package.json dan package-lock.json yang tetap disertakan di Git. .svelte-kit/, build/, dan .env dapat disertakan saat git add. Pertahankan node_modules/ dan .env secara lokal agar aplikasi siap dijalankan. build/ dapat dibuat ulang; hapus .svelte-kit/ hanya ketika server frontend berhenti. Subkomponen UI berasal dari shadcn-svelte dan hanya menyertakan komponen yang dipakai aplikasi beserta dependensinya.
 
 ## Kontrak dan state
 

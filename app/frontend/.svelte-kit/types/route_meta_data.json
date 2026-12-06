@@ -1,0 +1,30 @@
+{
+	"/": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/cars": [
+		"src/routes/+layout.ts"
+	],
+	"/cars/[id]": [
+		"src/routes/+layout.ts"
+	],
+	"/comparison": [
+		"src/routes/+layout.ts"
+	],
+	"/history": [
+		"src/routes/+layout.ts"
+	],
+	"/history/[id]": [
+		"src/routes/+layout.ts"
+	],
+	"/model": [
+		"src/routes/+layout.ts"
+	],
+	"/prediction": [
+		"src/routes/+layout.ts"
+	],
+	"/simulation": [
+		"src/routes/+layout.ts"
+	]
+}
