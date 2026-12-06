@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/shared/PageHeader.svelte';
   import Feedback from '#lib/components/shared/Feedback.svelte';
   import Specifications from '#lib/components/vehicle/Specifications.svelte';
+  import CountUp from '#lib/components/shared/CountUp.svelte';
   import { Button } from '#lib/components/ui/button/index.js';
   import { api } from '#lib/api/client.js';
   import { resource } from '#lib/state/resource.svelte.js';
@@ -51,14 +52,14 @@
   {#if data.data}{@const car = data.data.data}
     <div class="grid-2">
       <section class="panel panel-padding">
-        <div class="eyebrow">Listing historis #{car.id}</div>
-        <h2 style="margin-top:10px">{car.brand} {car.model}</h2>
+        <h2>{car.brand} {car.model}</h2>
+        <p class="small muted num">Listing historis #{car.id}</p>
         <p class="vehicle-facts">
-          {car.production_year} · {number(car.mileage)} km · {car.transmission} · {car.location}
+          {car.production_year}, {number(car.mileage)} km, {car.transmission}, {car.location}
         </p>
         <div class="divider"></div>
         <p class="small muted">Harga historis</p>
-        <div class="detail-price">{money(car.price)}</div>
+        <div class="detail-price"><CountUp value={money(car.price)} /></div>
         <p class="notice section-space">
           Harga berasal dari listing dataset. Kendaraan ini bukan inventaris yang dijual oleh
           AutoValue.
@@ -91,7 +92,7 @@
           </Button>{/if}
       </section>
       <section class="panel panel-padding">
-        <h2 style="margin-bottom:22px">Spesifikasi dari sumber</h2>
+        <h2 class="mb-6">Spesifikasi dari sumber</h2>
         <Specifications vehicle={car.source_data} />
       </section>
     </div>{/if}

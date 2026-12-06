@@ -53,7 +53,7 @@ function Skeleton($$renderer, $$props) {
 		let { ref = null, class: className, $$slots, $$events, ...restProps } = $$props;
 		$$renderer.push(`<div${attributes({
 			"data-slot": "skeleton",
-			class: clsx(cn("bg-muted rounded-md animate-pulse", className)),
+			class: clsx(cn("bg-muted rounded-lg animate-pulse", className)),
 			...restProps
 		})}></div>`);
 		bind_props($$props, { ref });

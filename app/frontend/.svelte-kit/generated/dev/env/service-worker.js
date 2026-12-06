@@ -3,5 +3,5 @@ globalThis.__sveltekit_dev = {
 	env: {
 		PUBLIC_API_BASE_URL: "http://localhost:5001"
 	},
-	version: "1796528373794"
+	version: "1796548709630"
 };

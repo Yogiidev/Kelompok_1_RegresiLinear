@@ -46,11 +46,11 @@ function VehicleQueue($$renderer, $$props) {
 			for (let i = 0, $$length = each_array.length; i < $$length; i++) {
 				let car = each_array[i];
 				$$renderer.push(`<button type="button"${attr("disabled", disabled, true)}${attr_class("", void 0, { "selected": active === i })}>${escape_html(car.name)}`);
-				if (Object.keys(errors[i] ?? {}).length) $$renderer.push(`<!--[0--><span class="bad">· Periksa</span>`);
+				if (Object.keys(errors[i] ?? {}).length) $$renderer.push(`<!--[0--><span class="bad">(Periksa)</span>`);
 				else $$renderer.push("<!--[-1-->");
 				$$renderer.push(`<!--]--></button>`);
 			}
-			$$renderer.push(`<!--]--></div> <div class="inline-actions" style="margin-bottom:22px">`);
+			$$renderer.push(`<!--]--></div> <div class="inline-actions mb-6">`);
 			Button($$renderer, {
 				class: "av-btn",
 				variant: "outline",
@@ -88,7 +88,7 @@ function VehicleQueue($$renderer, $$props) {
 			});
 			$$renderer.push(`<!----><span class="small muted">${escape_html(cars.length)}/${escape_html(limit)} kendaraan</span></div> `);
 			if (cars[active]) {
-				$$renderer.push(`<!--[0--><div class="field" style="margin-bottom:20px"><label for="vehicle-name">Nama pembeda kendaraan</label>`);
+				$$renderer.push(`<!--[0--><div class="field mb-4"><label for="vehicle-name">Nama pembeda kendaraan</label>`);
 				Input($$renderer, {
 					id: "vehicle-name",
 					disabled,

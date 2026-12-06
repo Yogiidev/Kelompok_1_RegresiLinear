@@ -18,27 +18,38 @@ function Chevron_left($$renderer, $$props) {
 function Pagination($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		let { data, onchange } = $$props;
-		$$renderer.push(`<div class="pagination"><span>${escape_html(number(data.total))} hasil · Halaman ${escape_html(data.page)} dari ${escape_html(Math.max(1, data.total_pages))}</span> <div class="pagination-buttons">`);
+		$$renderer.push(`<div class="pagination"><span class="num">${escape_html(number(data.total))} hasil, halaman ${escape_html(data.page)} dari ${escape_html(Math.max(1, data.total_pages))}</span> <div class="pagination-buttons">`);
 		Button($$renderer, {
 			class: "av-btn",
 			variant: "outline",
+			size: "sm",
 			"aria-label": "Halaman sebelumnya",
 			disabled: data.page <= 1,
 			onclick: () => onchange(data.page - 1),
 			children: ($$renderer) => {
-				Chevron_left($$renderer, { size: 15 });
+				Chevron_left($$renderer, {
+					size: 15,
+					"aria-hidden": "true"
+				});
+				$$renderer.push(`<!---->Sebelumnya`);
 			},
 			$$slots: { default: true }
 		});
-		$$renderer.push(`<!---->`);
+		$$renderer.push(`<!----> `);
 		Button($$renderer, {
 			class: "av-btn",
 			variant: "outline",
+			size: "sm",
 			"aria-label": "Halaman berikutnya",
 			disabled: data.page >= data.total_pages,
 			onclick: () => onchange(data.page + 1),
 			children: ($$renderer) => {
-				Chevron_right($$renderer, { size: 15 });
+				$$renderer.push(`<!---->Berikutnya`);
+				Chevron_right($$renderer, {
+					size: 15,
+					"aria-hidden": "true"
+				});
+				$$renderer.push(`<!---->`);
 			},
 			$$slots: { default: true }
 		});

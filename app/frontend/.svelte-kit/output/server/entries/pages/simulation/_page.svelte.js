@@ -69,7 +69,7 @@ function _page($$renderer, $$props) {
 								$$settled = false;
 							}
 						});
-						$$renderer.push(`<!----></section> <section class="panel panel-padding"><div class="section-head"><div><h2>Skenario perubahan</h2> <p class="small muted">Maksimum ${escape_html(appState.metadata.limits.scenarios)} skenario · Tanpa mengubah target harga</p></div></div> <!--[-->`);
+						$$renderer.push(`<!----></section> <section class="panel panel-padding"><div class="section-head"><div><h2>Skenario perubahan</h2> <p class="small muted">Maksimum ${escape_html(appState.metadata.limits.scenarios)} skenario tanpa mengubah target harga</p></div></div> <!--[-->`);
 						const each_array = ensure_array_like(scenarios);
 						for (let i = 0, $$length = each_array.length; i < $$length; i++) {
 							let row = each_array[i];
@@ -94,7 +94,7 @@ function _page($$renderer, $$props) {
 							for (let j = 0, $$length = each_array_1.length; j < $$length; j++) {
 								let field = each_array_1[j];
 								const feature = appState.metadata.features.find((f) => f.name === field.key);
-								$$renderer.push(`<div class="fields" style="margin-bottom:16px"><div class="field"><label${attr("for", `scenario-field-${i}-${j}`)}>Atribut yang diubah</label>`);
+								$$renderer.push(`<div class="fields mb-4"><div class="field"><label${attr("for", `scenario-field-${i}-${j}`)}>Atribut yang diubah</label>`);
 								$$renderer.select({
 									id: `scenario-field-${i}-${j}`,
 									value: field.key,

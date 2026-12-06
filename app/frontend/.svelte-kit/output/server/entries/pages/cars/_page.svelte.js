@@ -111,7 +111,7 @@ function _page($$renderer, $$props) {
 				retry: reload,
 				children: ($$renderer) => {
 					if (data.data) {
-						$$renderer.push(`<!--[0--><p class="search-result-count">${escape_html(number(data.data.pagination.total))} kendaraan ditemukan · Data listing historis</p> <section class="panel">`);
+						$$renderer.push(`<!--[0--><p class="search-result-count">${escape_html(number(data.data.pagination.total))} kendaraan ditemukan dari data listing historis</p> <section class="panel">`);
 						Feedback($$renderer, {
 							empty: !data.data.data.length,
 							title: "Tidak ada kendaraan yang sesuai filter.",
@@ -122,7 +122,7 @@ function _page($$renderer, $$props) {
 								for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
 									let car = each_array_1[$$index_1];
 									$$renderer.push(`<tr><td><a class="cell-main text-link"${attr("href", `/cars/${car.id}?from=${encodeURIComponent(page.url.search)}`)}>${escape_html(car.brand)}
-                      ${escape_html(car.model)}</a> <div class="cell-sub">Listing #${escape_html(car.id)}</div></td><td class="num">${escape_html(car.production_year)}</td><td class="numeric">${escape_html(number(car.mileage))} km</td><td>${escape_html(car.transmission)}</td><td>${escape_html(car.location)}</td><td class="numeric">${escape_html(money(car.price))}</td><td><a class="text-link"${attr("href", `/cars/${car.id}?from=${encodeURIComponent(page.url.search)}`)}>Detail</a></td></tr>`);
+                      ${escape_html(car.model)}</a> <div class="cell-sub">#${escape_html(car.id)}</div></td><td class="num">${escape_html(car.production_year)}</td><td class="numeric">${escape_html(number(car.mileage))} km</td><td>${escape_html(car.transmission)}</td><td>${escape_html(car.location)}</td><td class="numeric">${escape_html(money(car.price))}</td><td><a class="text-link"${attr("href", `/cars/${car.id}?from=${encodeURIComponent(page.url.search)}`)}>Detail</a></td></tr>`);
 								}
 								$$renderer.push(`<!--]--></tbody></table></div>`);
 							},

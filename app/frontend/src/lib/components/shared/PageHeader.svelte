@@ -8,11 +8,11 @@
   }: { title: string; description?: string; kicker?: string; children?: Snippet } = $props();
 </script>
 
-<div class="page-header">
-  <div>
-    {#if kicker}<div class="eyebrow">{kicker}</div>{/if}
+<header class="page-header">
+  <div class="page-header-copy">
     <h1>{title}</h1>
-    {#if description}<p>{description}</p>{/if}
+    {#if description}<p class="page-lead">{description}</p>{/if}
+    {#if kicker}<p class="page-kicker">{kicker}</p>{/if}
   </div>
   {#if children}<div class="inline-actions">{@render children()}</div>{/if}
-</div>
+</header>

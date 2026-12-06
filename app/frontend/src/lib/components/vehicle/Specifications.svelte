@@ -5,7 +5,7 @@
   let { vehicle }: { vehicle: Draft } = $props();
   function display(key: string, v: Draft[string]) {
     const f = appState.metadata?.features.find((f) => f.name === key);
-    if (v === null || v === undefined) return '—';
+    if (v === null || v === undefined) return '-';
     if (key === 'price' || key === 'offered_price' || key === 'monthly_instalment')
       return money(Number(v));
     if (f?.options.length && f.data_type === 'integer') return v === 1 ? 'Ada' : 'Tidak ada';

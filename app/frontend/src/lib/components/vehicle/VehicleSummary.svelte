@@ -14,6 +14,6 @@
       vehicle.location,
     ]
       .filter(Boolean)
-      .join(' · ') || 'Lengkapi spesifikasi untuk memulai estimasi.'}
+      .join(', ') || 'Lengkapi spesifikasi untuk memulai estimasi.'}
   </div>
 </div>

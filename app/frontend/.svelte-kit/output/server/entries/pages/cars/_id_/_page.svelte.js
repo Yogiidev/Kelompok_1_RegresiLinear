@@ -4,6 +4,7 @@ import { n as goto } from "../../../../chunks/navigation.js";
 import { t as PageHeader } from "../../../../chunks/PageHeader.js";
 import { a as number, c as Feedback, i as money } from "../../../../chunks/format.js";
 import { t as Specifications } from "../../../../chunks/Specifications.js";
+import { t as CountUp } from "../../../../chunks/CountUp.js";
 import { t as Button } from "../../../../chunks/button.js";
 import { a as api, t as appState } from "../../../../chunks/app.svelte.js";
 import { t as resource } from "../../../../chunks/resource.svelte.js";
@@ -72,7 +73,9 @@ function _page($$renderer, $$props) {
 				if (data.data) {
 					$$renderer.push("<!--[0-->");
 					const car = data.data.data;
-					$$renderer.push(`<div class="grid-2"><section class="panel panel-padding"><div class="eyebrow">Listing historis #${escape_html(car.id)}</div> <h2 style="margin-top:10px">${escape_html(car.brand)} ${escape_html(car.model)}</h2> <p class="vehicle-facts">${escape_html(car.production_year)} · ${escape_html(number(car.mileage))} km · ${escape_html(car.transmission)} · ${escape_html(car.location)}</p> <div class="divider"></div> <p class="small muted">Harga historis</p> <div class="detail-price">${escape_html(money(car.price))}</div> <p class="notice section-space">Harga berasal dari listing dataset. Kendaraan ini bukan inventaris yang dijual oleh
+					$$renderer.push(`<div class="grid-2"><section class="panel panel-padding"><h2>${escape_html(car.brand)} ${escape_html(car.model)}</h2> <p class="small muted num">Listing historis #${escape_html(car.id)}</p> <p class="vehicle-facts">${escape_html(car.production_year)}, ${escape_html(number(car.mileage))} km, ${escape_html(car.transmission)}, ${escape_html(car.location)}</p> <div class="divider"></div> <p class="small muted">Harga historis</p> <div class="detail-price">`);
+					CountUp($$renderer, { value: money(car.price) });
+					$$renderer.push(`<!----></div> <p class="notice section-space">Harga berasal dari listing dataset. Kendaraan ini bukan inventaris yang dijual oleh
           AutoValue.</p> <div class="inline-actions section-space">`);
 					Button($$renderer, {
 						class: "av-btn",
@@ -120,7 +123,7 @@ function _page($$renderer, $$props) {
 						});
 						$$renderer.push(`<!---->`);
 					} else $$renderer.push("<!--[-1-->");
-					$$renderer.push(`<!--]--></section> <section class="panel panel-padding"><h2 style="margin-bottom:22px">Spesifikasi dari sumber</h2> `);
+					$$renderer.push(`<!--]--></section> <section class="panel panel-padding"><h2 class="mb-6">Spesifikasi dari sumber</h2> `);
 					Specifications($$renderer, { vehicle: car.source_data });
 					$$renderer.push(`<!----></section></div>`);
 				} else $$renderer.push("<!--[-1-->");

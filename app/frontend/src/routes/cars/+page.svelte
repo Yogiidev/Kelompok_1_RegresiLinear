@@ -80,7 +80,7 @@
 </div>
 <Feedback loading={data.loading} error={data.error} retry={reload}>
   {#if data.data}<p class="search-result-count">
-      {number(data.data.pagination.total)} kendaraan ditemukan · Data listing historis
+      {number(data.data.pagination.total)} kendaraan ditemukan dari data listing historis
     </p>
     <section class="panel">
       <Feedback
@@ -108,7 +108,7 @@
                       {car.brand}
                       {car.model}
                     </a>
-                    <div class="cell-sub">Listing #{car.id}</div>
+                    <div class="cell-sub">#{car.id}</div>
                   </td><td class="num">{car.production_year}</td><td class="numeric">
                     {number(car.mileage)} km
                   </td><td>{car.transmission}</td><td>{car.location}</td><td class="numeric">

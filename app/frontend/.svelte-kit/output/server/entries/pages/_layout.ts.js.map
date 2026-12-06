@@ -1,1 +1,1 @@
-{"version":3,"file":"_layout.ts.js","names":[],"sources":["../../../../../src/routes/+layout.ts"],"sourcesContent":["export const ssr = false;\n"],"mappings":";AAAA,IAAa,MAAM"}
+{"version":3,"file":"_layout.ts.js","names":[],"sources":["../../../../../src/routes/+layout.ts"],"sourcesContent":["export const ssr = false;\r\n"],"mappings":";AAAA,IAAa,MAAM"}

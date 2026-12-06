@@ -10,6 +10,7 @@ import { t as Tabs_1 } from "../../../chunks/Tabs.js";
 import { a as number, c as Feedback, i as money, o as percent, s as position } from "../../../chunks/format.js";
 import { t as VehicleQueue } from "../../../chunks/VehicleQueue.js";
 import { c as BaseChart, o as histogram, s as scatter } from "../../../chunks/options.js";
+import { t as CountUp } from "../../../chunks/CountUp.js";
 import { a as api, o as errorText, r as loadMetadata, t as appState } from "../../../chunks/app.svelte.js";
 // src/lib/components/vehicle/VehicleSummary.svelte
 function VehicleSummary($$renderer, $$props) {
@@ -20,7 +21,7 @@ function VehicleSummary($$renderer, $$props) {
 			vehicle.transmission,
 			typeof vehicle.mileage === "number" ? `${number(vehicle.mileage)} km` : null,
 			vehicle.location
-		].filter(Boolean).join(" · ") || "Lengkapi spesifikasi untuk memulai estimasi.")}</div></div>`);
+		].filter(Boolean).join(", ") || "Lengkapi spesifikasi untuk memulai estimasi.")}</div></div>`);
 	});
 }
 // src/lib/components/prediction/HistoricalBenchmark.svelte
@@ -44,7 +45,7 @@ function HistoricalBenchmark($$renderer, $$props) {
 						$$renderer.push("<!--[0-->");
 						if (data.historical.count) {
 							$$renderer.push(`<!--[0--><p class="small muted">${escape_html(data.criteria.brand)}
-            ${escape_html(data.criteria.model)} · Toleransi tahun ±${escape_html(data.criteria.year_tolerance)}</p> <dl class="bench-stats"><!--[-->`);
+            ${escape_html(data.criteria.model)} (toleransi tahun ±${escape_html(data.criteria.year_tolerance)})</p> <dl class="bench-stats"><!--[-->`);
 							const each_array = ensure_array_like([
 								["Minimum", data.historical.minimum_price],
 								["Maksimum", data.historical.maximum_price],
@@ -56,7 +57,7 @@ function HistoricalBenchmark($$renderer, $$props) {
 								$$renderer.push(`<div><dt>${escape_html(label)}</dt> <dd>${escape_html(money(value))}</dd></div>`);
 							}
 							$$renderer.push(`<!--]--></dl> `);
-							if (data.relative_position) $$renderer.push(`<!--[0--><div class="notice"><strong>${escape_html(position(data.relative_position.status))}</strong><br/>Persentil empiris ${escape_html(percent(data.relative_position.percentile_rank))} · Selisih terhadap median ${escape_html(money(data.relative_position.difference_from_median))} (${escape_html(percent(data.relative_position.difference_percentage_from_median))}). Persentil menunjukkan posisi dalam sampel, bukan confidence.</div>`);
+							if (data.relative_position) $$renderer.push(`<!--[0--><div class="notice"><strong>${escape_html(position(data.relative_position.status))}</strong><br/>Persentil empiris ${escape_html(percent(data.relative_position.percentile_rank))}, selisih terhadap median ${escape_html(money(data.relative_position.difference_from_median))} (${escape_html(percent(data.relative_position.difference_percentage_from_median))}). Persentil menunjukkan posisi dalam sampel, bukan confidence.</div>`);
 							else $$renderer.push("<!--[-1-->");
 							$$renderer.push(`<!--]--> <div class="section-space">`);
 							Tabs_1($$renderer, {
@@ -114,7 +115,7 @@ function HistoricalBenchmark($$renderer, $$props) {
 							const each_array_2 = ensure_array_like(data.cars);
 							for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
 								let car = each_array_2[$$index_2];
-								$$renderer.push(`<tr><td><a class="text-link"${attr("href", `/cars/${car.id}`)}>${escape_html(car.brand)} ${escape_html(car.model)}</a> <div class="cell-sub">${escape_html(car.production_year)} · ${escape_html(number(car.mileage))} km</div></td><td class="numeric">${escape_html(money(car.price))}</td><td class="small muted">Selisih ${escape_html(car.similarity?.year_distance)} tahun<br/>${escape_html(number(car.similarity?.mileage_distance))} km</td></tr>`);
+								$$renderer.push(`<tr><td><a class="text-link"${attr("href", `/cars/${car.id}`)}>${escape_html(car.brand)} ${escape_html(car.model)}</a> <div class="cell-sub">${escape_html(car.production_year)}, ${escape_html(number(car.mileage))} km</div></td><td class="numeric">${escape_html(money(car.price))}</td><td class="small muted">Selisih ${escape_html(car.similarity?.year_distance)} tahun<br/>${escape_html(number(car.similarity?.mileage_distance))} km</td></tr>`);
 							}
 							$$renderer.push(`<!--]--></tbody></table></div>`);
 						} else $$renderer.push("<!--[-1-->");
@@ -228,7 +229,7 @@ function _page($$renderer, $$props) {
 							},
 							children: ($$renderer) => {
 								if (tab === "single") {
-									$$renderer.push(`<!--[0--><div class="prediction-grid"><section class="panel panel-padding"><div class="section-head"><div><h2>Spesifikasi kendaraan</h2> <p class="small muted">${escape_html(appState.metadata.features.length)} fitur wajib · Sesuai model training</p></div> `);
+									$$renderer.push(`<!--[0--><div class="prediction-grid"><section class="panel panel-padding"><div class="section-head"><div><h2>Spesifikasi kendaraan</h2> <p class="small muted">${escape_html(appState.metadata.features.length)} fitur wajib sesuai model training</p></div> `);
 									Button($$renderer, {
 										class: "av-btn",
 										variant: "outline",
@@ -253,7 +254,7 @@ function _page($$renderer, $$props) {
 									});
 									$$renderer.push(`<!---->`);
 									if (error) {
-										$$renderer.push(`<!--[0--><div style="margin-bottom:18px">`);
+										$$renderer.push(`<!--[0--><div class="mb-4">`);
 										Feedback($$renderer, { error });
 										$$renderer.push(`<!----></div>`);
 									} else $$renderer.push("<!--[-1-->");
@@ -284,24 +285,29 @@ function _page($$renderer, $$props) {
 									VehicleSummary($$renderer, { vehicle: submitted ?? draft });
 									$$renderer.push(`<!----> <div class="divider"></div> `);
 									if (result && submitted) {
-										$$renderer.push(`<!--[0--><span class="eyebrow">Estimasi harga</span> <div class="price">${escape_html(money(result.predicted_price))}</div> <p class="small muted">Estimasi dihasilkan oleh model Regresi Linear berdasarkan karakteristik kendaraan
+										$$renderer.push(`<!--[0--><span class="result-label">Estimasi harga</span> <div class="price">`);
+										CountUp($$renderer, { value: money(result.predicted_price) });
+										$$renderer.push(`<!----></div> <p class="small muted">Estimasi dihasilkan oleh model Regresi Linear berdasarkan karakteristik kendaraan
                   yang dimasukkan.</p> <p class="success-line">`);
 										if (result.history_saved) {
 											$$renderer.push("<!--[0-->");
-											Check($$renderer, { size: 14 });
+											Check($$renderer, {
+												size: 14,
+												"aria-hidden": "true"
+											});
 											$$renderer.push(`<!---->Tersimpan pada riwayat`);
 										} else $$renderer.push(`<!--[-1-->Riwayat
                     belum tersimpan`);
 										$$renderer.push(`<!--]--></p> `);
-										if (result.market_comparison) $$renderer.push(`<!--[0--><div class="queue-summary"><strong>${escape_html(position(result.market_comparison.status))}</strong> <div class="small muted">Penawaran ${escape_html(money(result.market_comparison.offered_price))} · Selisih ${escape_html(money(result.market_comparison.difference))} (${escape_html(percent(result.market_comparison.difference_percentage))})</div></div>`);
+										if (result.market_comparison) $$renderer.push(`<!--[0--><div class="queue-summary"><strong>${escape_html(position(result.market_comparison.status))}</strong> <div class="small muted">Penawaran ${escape_html(money(result.market_comparison.offered_price))}, selisih ${escape_html(money(result.market_comparison.difference))} (${escape_html(percent(result.market_comparison.difference_percentage))})</div></div>`);
 										else $$renderer.push("<!--[-1-->");
 										$$renderer.push(`<!--]--><!--[-->`);
 										const each_array = ensure_array_like(result.warnings);
 										for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
 											let warning = each_array[$$index];
-											$$renderer.push(`<p class="notice" style="margin-top:12px">${escape_html(warning)}</p>`);
+											$$renderer.push(`<p class="notice section-space">${escape_html(warning)}</p>`);
 										}
-										$$renderer.push(`<!--]--> <p class="small muted" style="margin-top:15px">${escape_html(result.model.algorithm)} · ${escape_html(result.model.version)}</p> <div class="inline-actions section-space">`);
+										$$renderer.push(`<!--]--> <p class="small muted num section-space">${escape_html(result.model.algorithm)} (${escape_html(result.model.version)})</p> <div class="inline-actions section-space">`);
 										Button($$renderer, {
 											class: "av-btn",
 											variant: "outline",
@@ -358,7 +364,7 @@ function _page($$renderer, $$props) {
                 transaksi tidak tersedia dalam dataset.</div>`);
 									$$renderer.push(`<!--]--></div></div>`);
 								} else {
-									$$renderer.push(`<!--[-1--><div class="prediction-grid"><section class="panel panel-padding"><h2 style="margin-bottom:20px">Antrean kendaraan</h2> <form novalidate="">`);
+									$$renderer.push(`<!--[-1--><div class="prediction-grid"><section class="panel panel-padding"><h2 class="mb-4">Antrean kendaraan</h2> <form novalidate="">`);
 									VehicleQueue($$renderer, {
 										errors: batchErrors,
 										limit: appState.metadata.limits.batch,
@@ -397,7 +403,9 @@ function _page($$renderer, $$props) {
 										description: "Lengkapi kendaraan dalam antrean, lalu jalankan prediksi bersama.",
 										children: ($$renderer) => {
 											if (batchResult.length) {
-												$$renderer.push(`<!--[0--><div class="panel-padding"><div class="eyebrow">Rentang estimasi</div> <h2 style="margin-top:8px">${escape_html(money(Math.min(...batchResult.map((r) => r.predicted_price))))} – ${escape_html(money(Math.max(...batchResult.map((r) => r.predicted_price))))}</h2> <p class="small muted">${escape_html(batchResult.length)} kendaraan diproses</p></div> <div class="table-wrap"><table><thead><tr><th>Kendaraan</th><th class="numeric">Estimasi harga</th><th>Riwayat</th></tr></thead><tbody><!--[-->`);
+												$$renderer.push(`<!--[0--><div class="panel-padding"><div class="result-label">Rentang estimasi</div> <h2 class="num section-space">`);
+												CountUp($$renderer, { value: `${money(Math.min(...batchResult.map((r) => r.predicted_price)))} s.d. ${money(Math.max(...batchResult.map((r) => r.predicted_price)))}` });
+												$$renderer.push(`<!----></h2> <p class="small muted">${escape_html(batchResult.length)} kendaraan diproses</p></div> <div class="table-wrap"><table><thead><tr><th>Kendaraan</th><th class="numeric">Estimasi harga</th><th>Riwayat</th></tr></thead><tbody><!--[-->`);
 												const each_array_1 = ensure_array_like(batchResult);
 												for (let i = 0, $$length = each_array_1.length; i < $$length; i++) {
 													let row = each_array_1[i];
@@ -411,7 +419,7 @@ function _page($$renderer, $$props) {
 													const each_array_3 = ensure_array_like(row.warnings);
 													for (let $$index_2 = 0, $$length = each_array_3.length; $$index_2 < $$length; $$index_2++) {
 														let warning = each_array_3[$$index_2];
-														$$renderer.push(`<p class="notice" style="margin-bottom:9px">${escape_html(batchNames[i])}: ${escape_html(warning)}</p>`);
+														$$renderer.push(`<p class="notice mb-2">${escape_html(batchNames[i])}: ${escape_html(warning)}</p>`);
 													}
 													$$renderer.push(`<!--]-->`);
 												}

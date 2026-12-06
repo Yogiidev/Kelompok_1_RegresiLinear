@@ -4,6 +4,7 @@ import { t as page } from "../../chunks/state.js";
 import { i as API_BASE, n as loadHealth, s as Icon, t as appState } from "../../chunks/app.svelte.js";
 import { n as Calculator, t as Columns_3 } from "../../chunks/columns-3.js";
 import { t as Sliders_horizontal } from "../../chunks/sliders-horizontal.js";
+import { t as Plus } from "../../chunks/plus.js";
 import { t as Chevron_right } from "../../chunks/chevron-right.js";
 import { a as Dialog_description, i as Dialog_footer, n as Dialog_title, o as Dialog_content, r as Dialog_header, t as Dialog } from "../../chunks/dialog.js";
 import { A as watch, D as attachRef, E as getDataTransitionAttrs, G as simpleBox, P as mergeProps, V as boxWith, a as isElement, j as Context, n as noop$1, s as isFocusVisible, t as createId, w as createBitsAttrs, x as boolToEmptyStrOrUndef } from "../../chunks/create-id.js";
@@ -911,7 +912,7 @@ function Tooltip_content($$renderer, $$props) {
 								"data-slot": "tooltip-content",
 								sideOffset,
 								side,
-								class: cn("data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm z-50 w-fit max-w-xs origin-(--bits-tooltip-content-transform-origin) bg-foreground text-background", className)
+								class: cn("data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-md z-50 w-fit max-w-xs origin-(--bits-tooltip-content-transform-origin) bg-foreground text-background shadow-md", className)
 							},
 							restProps,
 							{
@@ -927,7 +928,7 @@ function Tooltip_content($$renderer, $$props) {
 									$$renderer.push(`<!----> `);
 									{
 										function child($$renderer, { props }) {
-											$$renderer.push(`<div${attributes({ ...props })}><div${attr_class(clsx(cn("size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] z-50 translate-y-[calc(-50%_-_2px)] bg-foreground fill-foreground", arrowClasses)))}${attr("data-side", props["data-side"])}></div></div>`);
+											$$renderer.push(`<div${attributes({ ...props })}><div${attr_class(clsx(cn("size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-none z-50 bg-foreground fill-foreground", arrowClasses)))}${attr("data-side", props["data-side"])}></div></div>`);
 										}
 										if (Tooltip_arrow) {
 											$$renderer.push("<!--[-->");
@@ -1045,8 +1046,19 @@ function Tooltip($$renderer, $$props) {
 		bind_props($$props, { open });
 	});
 }
+// node_modules/@lucide/svelte/dist/icons/activity.svelte
+var __iconData$8 = {
+	"name": "activity",
+	"size": 24,
+	"node": [["path", { "d": "M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" }]]
+};
+__iconData$8.node;
+function Activity($$renderer, $$props) {
+	let { $$slots, $$events, ...props } = $$props;
+	Icon($$renderer, spread_props([props, { icon: __iconData$8 }]));
+}
 // node_modules/@lucide/svelte/dist/icons/car-front.svelte
-var __iconData$9 = {
+var __iconData$7 = {
 	"name": "car-front",
 	"size": 24,
 	"node": [
@@ -1064,13 +1076,13 @@ var __iconData$9 = {
 		["path", { "d": "M19 18v2" }]
 	]
 };
-__iconData$9.node;
+__iconData$7.node;
 function Car_front($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$9 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$7 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/database.svelte
-var __iconData$8 = {
+var __iconData$6 = {
 	"name": "database",
 	"size": 24,
 	"node": [
@@ -1084,13 +1096,13 @@ var __iconData$8 = {
 		["path", { "d": "M3 12a9 3 0 0 0 18 0" }]
 	]
 };
-__iconData$8.node;
+__iconData$6.node;
 function Database($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$8 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$6 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/layout-dashboard.svelte
-var __iconData$7 = {
+var __iconData$5 = {
 	"name": "layout-dashboard",
 	"size": 24,
 	"node": [
@@ -1124,13 +1136,13 @@ var __iconData$7 = {
 		}]
 	]
 };
-__iconData$7.node;
+__iconData$5.node;
 function Layout_dashboard($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$7 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$5 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/menu.svelte
-var __iconData$6 = {
+var __iconData$4 = {
 	"name": "menu",
 	"size": 24,
 	"node": [
@@ -1139,63 +1151,19 @@ var __iconData$6 = {
 		["path", { "d": "M4 19h16" }]
 	]
 };
-__iconData$6.node;
+__iconData$4.node;
 function Menu($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$6 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$4 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/moon.svelte
-var __iconData$5 = {
+var __iconData$3 = {
 	"name": "moon",
 	"size": 24,
 	"node": [["path", { "d": "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" }]]
 };
-__iconData$5.node;
-function Moon($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$5 }]));
-}
-// node_modules/@lucide/svelte/dist/icons/panel-left-close.svelte
-var __iconData$4 = {
-	"name": "panel-left-close",
-	"size": 24,
-	"node": [
-		["rect", {
-			"width": "18",
-			"height": "18",
-			"x": "3",
-			"y": "3",
-			"rx": "2"
-		}],
-		["path", { "d": "M9 3v18" }],
-		["path", { "d": "m16 15-3-3 3-3" }]
-	],
-	"aliases": ["sidebar-close"]
-};
-__iconData$4.node;
-function Panel_left_close($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$4 }]));
-}
-// node_modules/@lucide/svelte/dist/icons/panel-left-open.svelte
-var __iconData$3 = {
-	"name": "panel-left-open",
-	"size": 24,
-	"node": [
-		["rect", {
-			"width": "18",
-			"height": "18",
-			"x": "3",
-			"y": "3",
-			"rx": "2"
-		}],
-		["path", { "d": "M9 3v18" }],
-		["path", { "d": "m14 9 3 3-3 3" }]
-	],
-	"aliases": ["sidebar-open"]
-};
 __iconData$3.node;
-function Panel_left_open($$renderer, $$props) {
+function Moon($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
 	Icon($$renderer, spread_props([props, { icon: __iconData$3 }]));
 }
@@ -1299,11 +1267,14 @@ function AppShell($$renderer, $$props) {
 				icon: Database
 			}
 		];
-		let current = derived(() => nav.find((n) => n.href === "/" ? page.url.pathname === "/" : page.url.pathname.startsWith(n.href))?.label ?? "Halaman");
+		let currentItem = derived(() => nav.find((n) => n.href === "/" ? page.url.pathname === "/" : page.url.pathname.startsWith(n.href)));
+		let current = derived(() => currentItem()?.label ?? "Halaman");
+		let isDetail = derived(() => /\/(cars|history)\//.test(page.url.pathname));
 		let status = derived(() => appState.health ? "Terhubung" : appState.checks ? "Sebagian layanan bermasalah" : appState.healthLoading ? "Memeriksa layanan…" : "Tidak terhubung");
 		function theme() {
 			appState.theme = appState.theme === "dark" ? "light" : "dark";
 			document.documentElement.classList.toggle("dark", appState.theme === "dark");
+			document.documentElement.dataset.mode = appState.theme;
 			try {
 				localStorage.setItem("autovalue-theme", appState.theme);
 			} catch {}
@@ -1314,54 +1285,52 @@ function AppShell($$renderer, $$props) {
 			head("vr1z90", $$renderer, ($$renderer) => {
 				$$renderer.push(`<meta name="description" content="Estimasi dan analisis harga kendaraan berdasarkan data historis."/>`);
 				$$renderer.title(($$renderer) => {
-					$$renderer.push(`<title>${escape_html(current())} · AutoValue</title>`);
+					$$renderer.push(`<title>${escape_html(current())} | AutoValue</title>`);
 				});
 			});
-			$$renderer.push(`<a href="#main" class="sr-only focus:not-sr-only">Lewati navigasi</a> <div${attr_class("shell", void 0, { "collapsed": appState.collapsed })}><aside class="sidebar" aria-label="Navigasi utama"><a class="brand" href="/" aria-label="AutoValue Dashboard"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 32 20 8l12 24M14 23h12" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"></path></svg><span class="wordmark">AutoValue<span style="color:var(--primary)">.</span></span></a> <div class="nav-label">Workspace</div> <nav class="nav"><!--[-->`);
-			const each_array = ensure_array_like(nav.slice(0, 6));
-			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-				let item = each_array[$$index];
-				$$renderer.push(`<a${attr("href", item.href)}${attr("aria-current", item.label === current() ? "page" : void 0)}${attr("title", item.label)}${attr_class("", void 0, { "active": item.label === current() })}>`);
-				if (item.icon) {
-					$$renderer.push("<!--[-->");
-					item.icon($$renderer, {});
-					$$renderer.push("<!--]-->");
-				} else {
-					$$renderer.push("<!--[!-->");
-					$$renderer.push("<!--]-->");
-				}
-				$$renderer.push(`<span class="nav-text">${escape_html(item.label)}</span></a>`);
-			}
-			$$renderer.push(`<!--]--></nav> <div class="nav-info"><div class="nav-label">Informasi</div> <nav class="nav"><!--[-->`);
-			const each_array_1 = ensure_array_like(nav.slice(6));
-			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
-				let item = each_array_1[$$index_1];
-				$$renderer.push(`<a${attr("href", item.href)}${attr("aria-current", item.label === current() ? "page" : void 0)}${attr("title", item.label)}${attr_class("", void 0, { "active": item.label === current() })}>`);
-				if (item.icon) {
-					$$renderer.push("<!--[-->");
-					item.icon($$renderer, {});
-					$$renderer.push("<!--]-->");
-				} else {
-					$$renderer.push("<!--[!-->");
-					$$renderer.push("<!--]-->");
-				}
-				$$renderer.push(`<span class="nav-text">${escape_html(item.label)}</span></a>`);
-			}
-			$$renderer.push(`<!--]--></nav></div> <div class="sidebar-bottom"><button class="status-button"${attr("aria-label", `Status sistem: ${status()}`)}><span${attr_class("status-dot", void 0, {
+			$$renderer.push(`<a href="#main" class="skip-link">Lewati navigasi</a> <div class="shell"><header class="masthead"><div class="masthead-inner"><div class="masthead-bar"><div class="masthead-brand-group"><a class="brand" href="/" aria-label="AutoValue Dashboard"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 32 20 8l12 24M14 23h12" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"></path></svg> <span class="wordmark">AutoValue<span class="wordmark-dot">.</span></span></a> `);
+			if (isDetail() && currentItem()) {
+				$$renderer.push(`<!--[0--><nav class="crumb" aria-label="Lokasi halaman">`);
+				Chevron_right($$renderer, {
+					size: 14,
+					"aria-hidden": "true"
+				});
+				$$renderer.push(`<!----> <a${attr("href", currentItem().href)}>${escape_html(current())}</a> `);
+				Chevron_right($$renderer, {
+					size: 14,
+					"aria-hidden": "true"
+				});
+				$$renderer.push(`<!----> <span class="crumb-current">Detail</span></nav>`);
+			} else $$renderer.push("<!--[-1-->");
+			$$renderer.push(`<!--]--></div> <div class="masthead-actions"><button type="button"${attr_class("status-button", void 0, {
 				"good": !!appState.health,
 				"partial": !appState.health && !!appState.checks
-			})}></span><span class="status-text">${escape_html(status())}</span></button> <div class="sidebar-footer"><button class="icon-button collapse-control"${attr("aria-label", appState.collapsed ? "Perluas navigasi" : "Ringkas navigasi")}>`);
-			if (appState.collapsed) {
+			})}${attr("aria-label", `Status sistem: ${status()}`)}>`);
+			Activity($$renderer, {
+				size: 15,
+				"aria-hidden": "true"
+			});
+			$$renderer.push(`<!----> <span class="status-text">${escape_html(status())}</span></button> `);
+			if (page.url.pathname !== "/prediction") {
 				$$renderer.push("<!--[0-->");
-				Panel_left_open($$renderer, {});
-			} else {
-				$$renderer.push("<!--[-1-->");
-				Panel_left_close($$renderer, {});
-			}
-			$$renderer.push(`<!--]--></button>`);
+				Button($$renderer, {
+					href: "/prediction",
+					class: "av-btn masthead-cta",
+					children: ($$renderer) => {
+						Plus($$renderer, {
+							size: 15,
+							"aria-hidden": "true"
+						});
+						$$renderer.push(`<!---->Prediksi Harga`);
+					},
+					$$slots: { default: true }
+				});
+			} else $$renderer.push("<!--[-1-->");
+			$$renderer.push(`<!--]--> `);
 			if (Tooltip_provider) {
 				$$renderer.push("<!--[-->");
 				Tooltip_provider($$renderer, {
+					delayDuration: 800,
 					children: ($$renderer) => {
 						if (Tooltip) {
 							$$renderer.push("<!--[-->");
@@ -1370,16 +1339,22 @@ function AppShell($$renderer, $$props) {
 									if (Tooltip_trigger) {
 										$$renderer.push("<!--[-->");
 										Tooltip_trigger($$renderer, {
-											class: "icon-button",
+											class: "icon-button theme-toggle",
 											onclick: theme,
 											"aria-label": appState.theme === "dark" ? "Gunakan tema terang" : "Gunakan tema gelap",
 											children: ($$renderer) => {
 												if (appState.theme === "dark") {
 													$$renderer.push("<!--[0-->");
-													Sun($$renderer, {});
+													Sun($$renderer, {
+														size: 17,
+														"aria-hidden": "true"
+													});
 												} else {
 													$$renderer.push("<!--[-1-->");
-													Moon($$renderer, {});
+													Moon($$renderer, {
+														size: 17,
+														"aria-hidden": "true"
+													});
 												}
 												$$renderer.push(`<!--]-->`);
 											},
@@ -1390,6 +1365,7 @@ function AppShell($$renderer, $$props) {
 										$$renderer.push("<!--[!-->");
 										$$renderer.push("<!--]-->");
 									}
+									$$renderer.push(` `);
 									if (Tooltip_content) {
 										$$renderer.push("<!--[-->");
 										Tooltip_content($$renderer, {
@@ -1419,19 +1395,34 @@ function AppShell($$renderer, $$props) {
 				$$renderer.push("<!--[!-->");
 				$$renderer.push("<!--]-->");
 			}
-			$$renderer.push(`</div></div></aside> <div class="workspace"><header class="topbar"><div class="breadcrumb"><span>Workspace</span>`);
-			Chevron_right($$renderer, { size: 13 });
-			$$renderer.push(`<!----><span class="current">${escape_html(current())}</span>`);
-			if (/\/(cars|history)\//.test(page.url.pathname)) {
-				$$renderer.push("<!--[0-->");
-				Chevron_right($$renderer, { size: 13 });
-				$$renderer.push(`<!----><span>Detail</span>`);
-			} else $$renderer.push("<!--[-1-->");
-			$$renderer.push(`<!--]--></div> <a class="mobile-brand" href="/">AutoValue.</a><span class="topbar-context">Analisis kendaraan · Data historis</span><button class="icon-button mobile-menu" aria-label="Buka navigasi">`);
-			Menu($$renderer, {});
-			$$renderer.push(`<!----></button></header> <main class="main" id="main" tabindex="-1">`);
+			$$renderer.push(` <button type="button" class="icon-button mobile-menu" aria-label="Buka navigasi">`);
+			Menu($$renderer, {
+				size: 18,
+				"aria-hidden": "true"
+			});
+			$$renderer.push(`<!----></button></div></div> <div class="menu-dock-wrap"><nav class="menu-rail" aria-label="Navigasi utama"><!--[-->`);
+			const each_array = ensure_array_like(nav);
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let item = each_array[$$index];
+				$$renderer.push(`<a${attr("href", item.href)}${attr_class("menu-cell", void 0, { "active": item.label === current() })}${attr("aria-current", item.label === current() ? "page" : void 0)}>`);
+				if (item.icon) {
+					$$renderer.push("<!--[-->");
+					item.icon($$renderer, {
+						size: 15,
+						"aria-hidden": "true"
+					});
+					$$renderer.push("<!--]-->");
+				} else {
+					$$renderer.push("<!--[!-->");
+					$$renderer.push("<!--]-->");
+				}
+				$$renderer.push(` <span>${escape_html(item.label)}</span></a>`);
+			}
+			$$renderer.push(`<!--]--></nav></div></div></header> <main class="main" id="main" tabindex="-1"><!---->`);
+			$$renderer.push(`<div class="page-stage">`);
 			children($$renderer);
-			$$renderer.push(`<!----> <footer class="footer-note"><span>AutoValue · Estimasi berdasarkan data historis</span><span>Multiple Linear Regression / CRISP-DM</span></footer></main></div></div> `);
+			$$renderer.push(`<!----></div>`);
+			$$renderer.push(`<!----> <footer class="footer-note"><span>AutoValue, estimasi berdasarkan data historis</span> <span>Multiple Linear Regression (CRISP-DM)</span></footer></main></div> `);
 			if (Dialog) {
 				$$renderer.push("<!--[-->");
 				Dialog($$renderer, {
@@ -1465,11 +1456,12 @@ function AppShell($$renderer, $$props) {
 													$$renderer.push("<!--[!-->");
 													$$renderer.push("<!--]-->");
 												}
+												$$renderer.push(` `);
 												if (Dialog_description) {
 													$$renderer.push("<!--[-->");
 													Dialog_description($$renderer, {
 														children: ($$renderer) => {
-															$$renderer.push(`<!---->Navigasi workspace`);
+															$$renderer.push(`<!---->Navigasi menu workspace`);
 														},
 														$$slots: { default: true }
 													});
@@ -1486,20 +1478,23 @@ function AppShell($$renderer, $$props) {
 										$$renderer.push("<!--[!-->");
 										$$renderer.push("<!--]-->");
 									}
-									$$renderer.push(` <nav class="nav"><!--[-->`);
-									const each_array_2 = ensure_array_like(nav);
-									for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
-										let item = each_array_2[$$index_2];
-										$$renderer.push(`<a${attr("href", item.href)}${attr_class("", void 0, { "active": item.label === current() })}>`);
+									$$renderer.push(` <nav class="mobile-nav" aria-label="Navigasi mobile"><!--[-->`);
+									const each_array_1 = ensure_array_like(nav);
+									for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+										let item = each_array_1[$$index_1];
+										$$renderer.push(`<a${attr("href", item.href)}${attr_class("mobile-nav-link", void 0, { "active": item.label === current() })}${attr("aria-current", item.label === current() ? "page" : void 0)}>`);
 										if (item.icon) {
 											$$renderer.push("<!--[-->");
-											item.icon($$renderer, {});
+											item.icon($$renderer, {
+												size: 16,
+												"aria-hidden": "true"
+											});
 											$$renderer.push("<!--]-->");
 										} else {
 											$$renderer.push("<!--[!-->");
 											$$renderer.push("<!--]-->");
 										}
-										$$renderer.push(`${escape_html(item.label)}</a>`);
+										$$renderer.push(` <span>${escape_html(item.label)}</span></a>`);
 									}
 									$$renderer.push(`<!--]--></nav> <div class="inline-actions">`);
 									Button($$renderer, {
@@ -1511,7 +1506,7 @@ function AppShell($$renderer, $$props) {
 										},
 										$$slots: { default: true }
 									});
-									$$renderer.push(`<!---->`);
+									$$renderer.push(`<!----> `);
 									Button($$renderer, {
 										class: "av-btn",
 										variant: "outline",
@@ -1574,6 +1569,7 @@ function AppShell($$renderer, $$props) {
 													$$renderer.push("<!--[!-->");
 													$$renderer.push("<!--]-->");
 												}
+												$$renderer.push(` `);
 												if (Dialog_description) {
 													$$renderer.push("<!--[-->");
 													Dialog_description($$renderer, {
@@ -1596,30 +1592,33 @@ function AppShell($$renderer, $$props) {
 										$$renderer.push("<!--]-->");
 									}
 									$$renderer.push(` <div class="status-rows"><!--[-->`);
-									const each_array_3 = ensure_array_like([
+									const each_array_2 = ensure_array_like([
 										["api", "FastAPI"],
 										["model", "Model PKL"],
 										["database", "MySQL"]
 									]);
-									for (let $$index_3 = 0, $$length = each_array_3.length; $$index_3 < $$length; $$index_3++) {
-										let [key, label] = each_array_3[$$index_3];
-										$$renderer.push(`<div class="status-row"><span>${escape_html(label)}</span><span${attr_class("", void 0, { "good": appState.checks?.[key] })}>${escape_html(appState.checks?.[key] ? "Siap" : appState.checks ? "Belum siap" : "Belum terhubung")}</span></div>`);
+									for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
+										let [key, label] = each_array_2[$$index_2];
+										$$renderer.push(`<div class="status-row"><span>${escape_html(label)}</span> <span${attr_class("status-val", void 0, { "good": appState.checks?.[key] })}>${escape_html(appState.checks?.[key] ? "Siap" : appState.checks ? "Belum siap" : "Belum terhubung")}</span></div>`);
 									}
 									$$renderer.push(`<!--]--></div> `);
 									if (appState.healthError) $$renderer.push(`<!--[0--><p class="small muted">${escape_html(appState.healthError)}</p>`);
 									else $$renderer.push("<!--[-1-->");
-									$$renderer.push(`<!--]-->`);
+									$$renderer.push(`<!--]--> `);
 									if (Dialog_footer) {
 										$$renderer.push("<!--[-->");
 										Dialog_footer($$renderer, {
 											children: ($$renderer) => {
-												$$renderer.push(`<a class="text-link small"${attr("href", `${API_BASE}/docs`)} target="_blank" rel="noreferrer">Dokumentasi API</a>`);
+												$$renderer.push(`<a class="text-link small"${attr("href", `${API_BASE}/docs`)} target="_blank" rel="noreferrer">Dokumentasi API</a> `);
 												Button($$renderer, {
 													class: "av-btn",
 													onclick: loadHealth,
 													disabled: appState.healthLoading,
 													children: ($$renderer) => {
-														Refresh_cw($$renderer, { size: 14 });
+														Refresh_cw($$renderer, {
+															size: 14,
+															"aria-hidden": "true"
+														});
 														$$renderer.push(`<!---->Periksa lagi`);
 													},
 													$$slots: { default: true }

@@ -121,7 +121,7 @@
             <div>
               <h2>Skenario perubahan</h2>
               <p class="small muted">
-                Maksimum {appState.metadata.limits.scenarios} skenario · Tanpa mengubah target harga
+                Maksimum {appState.metadata.limits.scenarios} skenario tanpa mengubah target harga
               </p>
             </div>
           </div>
@@ -148,7 +148,7 @@
               {#each row.fields as field, j}{@const feature = appState.metadata.features.find(
                   (f) => f.name === field.key,
                 )}
-                <div class="fields" style="margin-bottom:16px">
+                <div class="fields mb-4">
                   <div class="field">
                     <label for={`scenario-field-${i}-${j}`}>Atribut yang diubah</label><select
                       id={`scenario-field-${i}-${j}`}
@@ -232,7 +232,7 @@
           <div>
             <h2>Hasil simulasi</h2>
             <p>
-              Baseline {money(result.baseline.predicted_price)} · Perubahan dibandingkan dengan spesifikasi
+              Baseline {money(result.baseline.predicted_price)} dibandingkan dengan spesifikasi
               awal
             </p>
           </div>
@@ -261,7 +261,7 @@
                   <td>{scenario.name}</td><td class="wrap-cell">
                     {Object.entries(scenario.changes)
                       .map(([key, value]) => `${labels[key] ?? key}: ${value}`)
-                      .join(' · ')}
+                      .join(', ')}
                   </td><td class="numeric">{money(scenario.result.predicted_price)}</td><td
                     class="numeric"
                   >
@@ -272,11 +272,10 @@
           </table>
         </div>
         <div class="panel-padding">
-          {#each result.baseline.warnings as warning}<p class="notice" style="margin-bottom:8px">
+          {#each result.baseline.warnings as warning}<p class="notice mb-2">
               Baseline: {warning}
             </p>{/each}{#each result.scenarios as scenario}{#each scenario.result.warnings as warning}<p
-                class="notice"
-                style="margin-bottom:8px"
+                class="notice mb-2"
               >
                 {scenario.name}: {warning}
               </p>{/each}{/each}

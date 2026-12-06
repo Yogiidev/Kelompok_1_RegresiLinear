@@ -4,6 +4,7 @@ import { n as goto } from "../../../../chunks/navigation.js";
 import { t as PageHeader } from "../../../../chunks/PageHeader.js";
 import { c as Feedback, i as money, n as date, o as percent, s as position } from "../../../../chunks/format.js";
 import { t as Specifications } from "../../../../chunks/Specifications.js";
+import { t as CountUp } from "../../../../chunks/CountUp.js";
 import { t as Button } from "../../../../chunks/button.js";
 import { a as api, t as appState } from "../../../../chunks/app.svelte.js";
 import { t as resource } from "../../../../chunks/resource.svelte.js";
@@ -43,7 +44,9 @@ function _page($$renderer, $$props) {
 				if (data.data) {
 					$$renderer.push("<!--[0-->");
 					const row = data.data.data;
-					$$renderer.push(`<div class="grid-2"><section class="price-result"><div class="eyebrow">Estimasi tersimpan</div> <h2 style="margin-top:12px">${escape_html(row.input_data.brand)} ${escape_html(row.input_data.model)}</h2> <div class="price">${escape_html(money(row.predicted_price))}</div> <p class="small muted">${escape_html(date(row.created_at))}</p> <div class="divider"></div> <dl class="spec-list"><div><dt>Kode prediksi</dt> <dd class="small">${escape_html(row.prediction_code)}</dd></div> <div><dt>Versi model</dt> <dd>${escape_html(row.result_metadata.model.version)}</dd></div> <div><dt>Harga penawaran</dt> <dd>${escape_html(money(row.offered_price))}</dd></div> <div><dt>Posisi penawaran</dt> <dd>${escape_html(row.market_comparison_status ? position(row.market_comparison_status) : "—")}</dd></div> `);
+					$$renderer.push(`<div class="grid-2"><section class="price-result"><div class="result-label">Estimasi tersimpan</div> <h2 class="section-space">${escape_html(row.input_data.brand)} ${escape_html(row.input_data.model)}</h2> <div class="price">`);
+					CountUp($$renderer, { value: money(row.predicted_price) });
+					$$renderer.push(`<!----></div> <p class="small muted">${escape_html(date(row.created_at))}</p> <div class="divider"></div> <dl class="spec-list"><div><dt>Kode prediksi</dt> <dd class="small">${escape_html(row.prediction_code)}</dd></div> <div><dt>Versi model</dt> <dd>${escape_html(row.result_metadata.model.version)}</dd></div> <div><dt>Harga penawaran</dt> <dd>${escape_html(money(row.offered_price))}</dd></div> <div><dt>Posisi penawaran</dt> <dd>${escape_html(row.market_comparison_status ? position(row.market_comparison_status) : "-")}</dd></div> `);
 					if (row.price_difference !== null) $$renderer.push(`<!--[0--><div><dt>Selisih penawaran</dt> <dd>${escape_html(money(row.price_difference))} (${escape_html(percent(row.price_difference_percentage))})</dd></div>`);
 					else $$renderer.push("<!--[-1-->");
 					$$renderer.push(`<!--]--></dl> <!--[-->`);
@@ -81,7 +84,7 @@ function _page($$renderer, $$props) {
 						},
 						$$slots: { default: true }
 					});
-					$$renderer.push(`<!----></div> <p class="small muted section-space">Prediksi ulang membuat hasil baru dan tidak menimpa snapshot ini.</p></section> <section class="panel panel-padding"><h2 style="margin-bottom:22px">Snapshot spesifikasi</h2> `);
+					$$renderer.push(`<!----></div> <p class="small muted section-space">Prediksi ulang membuat hasil baru dan tidak menimpa snapshot ini.</p></section> <section class="panel panel-padding"><h2 class="mb-6">Snapshot spesifikasi</h2> `);
 					Specifications($$renderer, { vehicle: row.input_data });
 					$$renderer.push(`<!----></section></div>`);
 				} else $$renderer.push("<!--[-1-->");

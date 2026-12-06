@@ -40,10 +40,10 @@
       onclick={() => (active = i)}
       {disabled}
     >
-      {car.name}{#if Object.keys(errors[i] ?? {}).length}<span class="bad"> · Periksa</span>{/if}
+      {car.name}{#if Object.keys(errors[i] ?? {}).length}<span class="bad"> (Periksa)</span>{/if}
     </button>{/each}
 </div>
-<div class="inline-actions" style="margin-bottom:22px">
+<div class="inline-actions mb-6">
   <Button
     class="av-btn"
     variant="outline"
@@ -67,7 +67,7 @@
     <Trash2 />Hapus
   </Button><span class="small muted">{cars.length}/{limit} kendaraan</span>
 </div>
-{#if cars[active]}<div class="field" style="margin-bottom:20px">
+{#if cars[active]}<div class="field mb-4">
     <label for="vehicle-name">Nama pembeda kendaraan</label><Input
       id="vehicle-name"
       bind:value={cars[active].name}

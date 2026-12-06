@@ -550,7 +550,7 @@ function Tabs_trigger($$renderer, $$props) {
 				Tabs_trigger$1($$renderer, spread_props([
 					{
 						"data-slot": "tabs-trigger",
-						class: cn("gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 relative inline-flex h-[calc(100%_-_1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0", "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent", "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground", "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100", className)
+						class: cn("gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 relative inline-flex flex-none items-center justify-center whitespace-nowrap text-ink-2 transition-[background-color,color,box-shadow,transform] duration-150 hover:bg-surface/70 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-55 data-active:bg-primary data-active:text-primary-foreground data-active:shadow-[var(--shadow-btn)] [&_svg]:pointer-events-none [&_svg]:shrink-0", className)
 					},
 					restProps,
 					{
@@ -630,10 +630,10 @@ function Tabs($$renderer, $$props) {
 }
 // src/lib/components/ui/tabs/tabs-list.svelte
 var tabsListVariants = tv({
-	base: "rounded-lg p-[3px] group-data-horizontal/tabs:h-8 data-[variant=line]:rounded-none group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
+	base: "rounded-xl p-1 group-data-horizontal/tabs:h-auto group/tabs-list inline-flex w-fit items-center justify-start text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
 	variants: { variant: {
-		default: "bg-muted",
-		line: "gap-1 bg-transparent"
+		default: "bg-secondary border border-rule",
+		line: "gap-1 bg-transparent border-b border-rule rounded-none p-0"
 	} },
 	defaultVariants: { variant: "default" }
 });

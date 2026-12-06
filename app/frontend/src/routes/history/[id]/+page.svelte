@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/shared/PageHeader.svelte';
   import Feedback from '#lib/components/shared/Feedback.svelte';
   import Specifications from '#lib/components/vehicle/Specifications.svelte';
+  import CountUp from '#lib/components/shared/CountUp.svelte';
   import { Button } from '#lib/components/ui/button/index.js';
   import { api } from '#lib/api/client.js';
   import { resource } from '#lib/state/resource.svelte.js';
@@ -43,9 +44,9 @@
   {#if data.data}{@const row = data.data.data}
     <div class="grid-2">
       <section class="price-result">
-        <div class="eyebrow">Estimasi tersimpan</div>
-        <h2 style="margin-top:12px">{row.input_data.brand} {row.input_data.model}</h2>
-        <div class="price">{money(row.predicted_price)}</div>
+        <div class="result-label">Estimasi tersimpan</div>
+        <h2 class="section-space">{row.input_data.brand} {row.input_data.model}</h2>
+        <div class="price"><CountUp value={money(row.predicted_price)} /></div>
         <p class="small muted">{date(row.created_at)}</p>
         <div class="divider"></div>
         <dl class="spec-list">
@@ -63,7 +64,7 @@
           </div>
           <div>
             <dt>Posisi penawaran</dt>
-            <dd>{row.market_comparison_status ? position(row.market_comparison_status) : '—'}</dd>
+            <dd>{row.market_comparison_status ? position(row.market_comparison_status) : '-'}</dd>
           </div>
           {#if row.price_difference !== null}<div>
               <dt>Selisih penawaran</dt>
@@ -87,7 +88,7 @@
         </p>
       </section>
       <section class="panel panel-padding">
-        <h2 style="margin-bottom:22px">Snapshot spesifikasi</h2>
+        <h2 class="mb-6">Snapshot spesifikasi</h2>
         <Specifications vehicle={row.input_data} />
       </section>
     </div>{/if}

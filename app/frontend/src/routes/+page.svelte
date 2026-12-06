@@ -66,16 +66,16 @@
   <Button href="/prediction" class="av-btn"><Plus size={15} />Prediksi Harga</Button>
 </PageHeader>
 <div class="toolbar">
-  <span class="tag">Listing historis</span>{#if Object.keys(filters).length}<span
-      class="small muted"
-    >
-      Filter aktif
-    </span><Button class="av-btn" variant="ghost" onclick={() => goto('/')}>
-      <RotateCcw size={14} />Reset
-    </Button>{/if}
-  <div style="margin-left:auto">
+  <span class="small muted">Listing historis</span>
+  {#if Object.keys(filters).length}
+    <span class="tag accent">Filter aktif</span>
+    <Button class="av-btn" variant="ghost" onclick={() => goto('/')}>
+      <RotateCcw size={14} aria-hidden="true" />Reset
+    </Button>
+  {/if}
+  <div class="toolbar-spacer">
     <Button class="av-btn" variant="outline" onclick={() => (filterOpen = true)}>
-      <SlidersHorizontal size={14} />Filter data
+      <SlidersHorizontal size={14} aria-hidden="true" />Filter data
     </Button>
   </div>
 </div>
@@ -85,13 +85,13 @@
         {
           label: 'Kendaraan historis',
           value: number(s.total_cars),
-          hint: `${number(s.brands)} merek · ${number(s.models)} varian`,
+          hint: `${number(s.brands)} merek, ${number(s.models)} varian`,
         },
         { label: 'Rata-rata harga', value: money(s.average_price), hint: 'Seluruh hasil filter' },
         { label: 'Median harga', value: money(s.median_price), hint: 'Titik tengah harga listing' },
         {
           label: 'Rentang harga',
-          value: `${money(s.minimum_price)} – ${money(s.maximum_price)}`,
+          value: `${money(s.minimum_price)} s.d. ${money(s.maximum_price)}`,
           hint: 'Minimum hingga maksimum',
           small: true,
         },
@@ -107,7 +107,7 @@
             <div class="panel-head">
               <div>
                 <h2>Distribusi harga kendaraan</h2>
-                <p>{number(s.total_cars)} observasi · Harga penawaran dalam Rupiah</p>
+                <p>{number(s.total_cars)} observasi, harga penawaran dalam Rupiah</p>
               </div>
             </div>
             <div class="chart-wrap">
@@ -123,7 +123,7 @@
             <div class="panel-head">
               <div>
                 <h2>Harga menurut merek</h2>
-                <p>Rata-rata harga · Maksimum 10 merek ditampilkan</p>
+                <p>Rata-rata harga (maksimum 10 merek ditampilkan)</p>
               </div>
             </div>
             <div class="chart-wrap">
@@ -184,16 +184,15 @@
                   </Feedback>{/if}
               </div>
               <div class="panel panel-padding">
-                <div class="eyebrow">Catatan analisis</div>
-                <h2 style="margin:10px 0 17px">Konteks di balik angka</h2>
-                {#if s.most_listed_brands[0]}<p class="prose">
+                <h2>Konteks di balik angka</h2>
+                {#if s.most_listed_brands[0]}<p class="prose section-space">
                     <strong>{s.most_listed_brands[0].category}</strong> memiliki listing terbanyak
                     pada hasil filter, sebanyak
                     <strong>{number(s.most_listed_brands[0].count)}</strong> kendaraan.
                   </p>{/if}
                 <div class="divider"></div>
                 <p class="prose">
-                  Rata-rata jarak tempuh {number(s.average_mileage)} km. Tahun produksi mencakup {s.year_min}–{s.year_max}.
+                  Rata-rata jarak tempuh {number(s.average_mileage)} km. Tahun produksi mencakup {s.year_min} s.d. {s.year_max}.
                 </p>
                 <div class="notice section-space">
                   Tahun produksi menunjukkan kelompok kendaraan, bukan waktu pencatatan harga. Data

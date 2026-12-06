@@ -138,8 +138,8 @@
         />
         <div class="grid-2">
           <section class="panel panel-padding">
-            <div class="eyebrow">Model aktif</div>
-            <h2 style="margin:10px 0 22px">{m.algorithm}</h2>
+            <div class="result-label">Model aktif</div>
+            <h2 class="section-space">{m.algorithm}</h2>
             <dl class="spec-list">
               <div>
                 <dt>Versi model</dt>
@@ -151,7 +151,7 @@
               </div>
               <div>
                 <dt>Target prediksi</dt>
-                <dd>{m.target} · IDR</dd>
+                <dd>{m.target} (IDR)</dd>
               </div>
               <div>
                 <dt>Konfigurasi terpilih</dt>
@@ -160,8 +160,8 @@
             </dl>
             <div class="divider"></div>
             <h3>Preprocessing</h3>
-            <p class="prose" style="margin-top:8px">{m.preprocessing}</p>
-            <p class="prose" style="margin-top:14px">{m.split}</p>
+            <p class="prose mt-2">{m.preprocessing}</p>
+            <p class="prose mt-3">{m.split}</p>
           </section>
           <section class="panel panel-padding">
             <h2>Performa pada data testing</h2>
@@ -191,7 +191,7 @@
         </div>
         <section class="section-space">
           <h2>Keterbatasan model</h2>
-          <div class="stack" style="gap:10px;margin-top:18px">
+          <div class="stack-sm mt-4">
             {#each m.limitations as limitation}<p class="notice">{limitation}</p>{/each}
           </div>
         </section>
@@ -218,7 +218,7 @@
                 <dt>Target</dt>
                 <dd>{d.target}</dd>
               </div>
-              <div style="grid-column:1/-1">
+              <div class="col-span-full">
                 <dt>Sumber</dt>
                 <dd>{d.source}</dd>
               </div>
@@ -268,7 +268,7 @@
             <p class="small muted">
               Di luar batas IQR: {Object.entries(d.outliers_iqr)
                 .map(([k, v]) => `${labels[k] ?? k}: ${number(v)}`)
-                .join(' · ')}. Observasi ekstrem yang valid dipertahankan.
+                .join(', ')}. Observasi ekstrem yang valid dipertahankan.
             </p>
           </section>
         </div>
@@ -308,7 +308,7 @@
                         {row.name}
                         <div class="cell-sub">{row.original}</div>
                       </td><td>{row.data_type}</td><td class="wrap-cell">{row.description}</td><td>
-                        {row.unit ?? '—'}
+                        {row.unit ?? '-'}
                       </td><td>
                         {(
                           {
@@ -346,16 +346,20 @@
             </table>
           </div>
         </section>
-      {:else if tab === 'crisp'}<div class="timeline">
-          {#each crisp as step}<article>
-              <div class="eyebrow">{step.purpose}</div>
-              <h2 style="margin-top:6px">{step.title}</h2>
-              <p>{step.process}</p>
-              <p><strong>Hasil:</strong> {step.artifact}</p>
-            </article>{/each}
-        </div>
+      {:else if tab === 'crisp'}<ol class="timeline">
+          {#each crisp as step}<li>
+              <article>
+                <div class="timeline-body">
+                  <h2>{step.title}</h2>
+                  <p class="small muted">{step.purpose}</p>
+                  <p>{step.process}</p>
+                  <p><strong>Hasil:</strong> {step.artifact}</p>
+                </div>
+              </article>
+            </li>{/each}
+        </ol>
         <p class="notice">
-          {d.raw_rows} observasi sumber → {d.clean_rows} data bersih → {m.training_rows} training / {m.testing_rows}
+          {d.raw_rows} observasi sumber, {d.clean_rows} data bersih, {m.training_rows} training dan {m.testing_rows}
           testing. Isi proses dirangkum dari notebook aktual; nilai numerik mengikuti backend.
         </p>
       {:else if tab === 'evaluation'}<Metrics
@@ -404,7 +408,7 @@
             <div class="panel-head">
               <div>
                 <h2>Aktual vs prediksi</h2>
-                <p>Data testing · Garis referensi ideal</p>
+                <p>Data testing dengan garis referensi ideal</p>
               </div>
             </div>
             <div class="chart-wrap">
@@ -499,19 +503,19 @@
         </section>
         <section class="panel panel-padding section-space">
           <h2>Cakupan API & interpretasi</h2>
-          <p class="prose" style="margin-top:14px">
+          <p class="prose mt-4">
             Metrik utama memakai seluruh {m.testing_rows} observasi testing. Sebanyak {e
               .deployment_support.supported_test_rows} didukung API dan {e.deployment_support
               .unsupported_test_rows} ditolak karena kategori/kombinasi di luar training.
           </p>
-          <p class="small muted" style="margin-top:10px">
+          <p class="small muted mt-3">
             Subset didukung: R² {number(e.deployment_support.supported_test_metrics.r2, 4)}, MAE {money(
               e.deployment_support.supported_test_metrics.mae,
             )}, RMSE {money(e.deployment_support.supported_test_metrics.rmse)}. Subset ini tidak
             menggantikan evaluasi keseluruhan.
           </p>
           <div class="divider"></div>
-          {#each e.interpretation as text}<p class="prose" style="margin-bottom:12px">
+          {#each e.interpretation as text}<p class="prose mb-3">
               {text}
             </p>{/each}
           <p class="notice">
@@ -532,12 +536,12 @@
                 <div>
                   <h2>Koefisien regresi</h2>
                   <p class="small muted">
-                    12 koefisien dengan besar absolut tertinggi · Skala transformasi
+                    12 koefisien dengan besar absolut tertinggi pada skala transformasi
                   </p>
                 </div>
                 <div>
                   <div class="small muted">Intercept</div>
-                  <strong class="num">{money(c.intercept)}</strong>
+                  <div class="num">{money(c.intercept)}</div>
                 </div>
               </div>
               <BaseChart

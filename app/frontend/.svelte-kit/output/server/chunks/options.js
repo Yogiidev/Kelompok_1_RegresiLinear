@@ -64,24 +64,24 @@ function BaseChart($$renderer, $$props) {
 function palette() {
 	appState.theme;
 	const s = getComputedStyle(document.documentElement);
+	const categories = Array.from({ length: 10 }, (_, i) => s.getPropertyValue(`--chart-cat-${i + 1}`).trim());
 	return {
-		accent: s.getPropertyValue("--primary").trim(),
+		accent: s.getPropertyValue("--color-accent").trim(),
 		neutral: s.getPropertyValue("--chart-neutral").trim(),
 		ink: s.getPropertyValue("--chart-ink").trim(),
 		text: s.getPropertyValue("--text-secondary").trim(),
 		border: s.getPropertyValue("--border").trim(),
 		surface: s.getPropertyValue("--surface").trim(),
-		warning: s.getPropertyValue("--warning").trim()
+		warning: s.getPropertyValue("--warning").trim(),
+		heatNeg: s.getPropertyValue("--chart-neg").trim(),
+		heatPos: s.getPropertyValue("--chart-pos").trim(),
+		categories
 	};
 }
 function base() {
 	const c = palette();
 	return {
-		color: [
-			c.accent,
-			c.neutral,
-			c.ink
-		],
+		color: c.categories,
 		grid: {
 			left: 20,
 			right: 25,
@@ -95,10 +95,11 @@ function base() {
 			renderMode: "richText",
 			backgroundColor: c.surface,
 			textStyle: {
-				color: c.text,
+				color: c.ink,
 				fontSize: 12
 			},
-			borderColor: c.border
+			borderColor: c.ink,
+			borderWidth: 1
 		},
 		xAxis: {
 			axisLine: { show: false },
@@ -109,7 +110,7 @@ function base() {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
 		yAxis: {
@@ -121,7 +122,7 @@ function base() {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		}
 	};
@@ -166,7 +167,7 @@ function histogram(data, markers = [], axisName = "Harga (Rp)", nonnegative = tr
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
 		series: [{
@@ -191,20 +192,33 @@ function histogram(data, markers = [], axisName = "Harga (Rp)", nonnegative = tr
 				"Batas atas",
 				"Jumlah"
 			],
-			renderItem: (_p, api) => {
+			renderItem: (params, api) => {
 				const a = api.coord([Number(api.value(0)), 0]);
 				const b = api.coord([Number(api.value(1)), Number(api.value(2))]);
 				return {
 					type: "rect",
+					transition: ["shape"],
 					shape: {
 						x: a[0] + 1,
 						y: b[1],
 						width: Math.max(3, b[0] - a[0] - 2),
-						height: a[1] - b[1]
+						height: Math.max(0, a[1] - b[1]),
+						r: [
+							4,
+							4,
+							0,
+							0
+						]
 					},
-					style: { fill: c.neutral }
+					enterFrom: { shape: {
+						y: a[1],
+						height: 0
+					} },
+					style: { fill: c.categories[params.dataIndex % c.categories.length] }
 				};
-			}
+			},
+			animationDuration: 780,
+			animationDelay: (idx) => Math.min(idx * 35, 350)
 		}, {
 			type: "line",
 			data: [],
@@ -213,7 +227,7 @@ function histogram(data, markers = [], axisName = "Harga (Rp)", nonnegative = tr
 				symbol: "none",
 				label: {
 					fontSize: 10,
-					color: c.text,
+					color: c.ink,
 					position: "insideEndTop",
 					formatter: "{b}"
 				},
@@ -221,9 +235,9 @@ function histogram(data, markers = [], axisName = "Harga (Rp)", nonnegative = tr
 					name: m.label,
 					xAxis: m.price,
 					lineStyle: {
-						color: i === 0 ? c.accent : c.ink,
+						color: c.categories[i % c.categories.length],
 						type: i === 0 ? "solid" : "dashed",
-						width: i === 0 ? 2 : 1
+						width: i === 0 ? 2 : 1.5
 					}
 				}))
 			}
@@ -245,7 +259,7 @@ function bars(groups, metric = "average_price") {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
 		yAxis: {
@@ -263,24 +277,80 @@ function bars(groups, metric = "average_price") {
 		series: [{
 			type: "bar",
 			name: metric === "count" ? "Jumlah kendaraan" : "Rata-rata harga (Rp)",
-			data: rows.map((r) => r[metric]),
+			data: rows.map((r, i) => ({
+				value: r[metric],
+				itemStyle: {
+					color: c.categories[(rows.length - 1 - i) % c.categories.length],
+					borderRadius: [
+						0,
+						5,
+						5,
+						0
+					]
+				}
+			})),
 			barMaxWidth: 22,
-			itemStyle: {
-				color: c.accent,
-				borderRadius: [
-					0,
-					3,
-					3,
-					0
-				]
-			}
+			animationDuration: 800,
+			animationDelay: (idx) => Math.min(idx * 45, 400)
 		}]
 	};
 }
 function scatter(points, x = "mileage") {
 	const c = palette();
+	const series = [
+		{
+			name: "Sebelum 2016",
+			test: (yr) => yr < 2016,
+			color: c.categories[6]
+		},
+		{
+			name: "2016 s.d. 2017",
+			test: (yr) => yr >= 2016 && yr <= 2017,
+			color: c.categories[2]
+		},
+		{
+			name: "2018 s.d. 2019",
+			test: (yr) => yr >= 2018 && yr <= 2019,
+			color: c.categories[1]
+		},
+		{
+			name: "2020 s.d. 2021",
+			test: (yr) => yr >= 2020 && yr <= 2021,
+			color: c.categories[3]
+		},
+		{
+			name: "2022 ke atas",
+			test: (yr) => yr >= 2022,
+			color: c.categories[0]
+		}
+	].map((bucket) => ({
+		type: "scatter",
+		name: bucket.name,
+		data: points.filter((p) => bucket.test(p.production_year)).map((p) => [x === "mileage" ? p.mileage : p.production_year, p.price]),
+		symbolSize: 7,
+		itemStyle: {
+			color: bucket.color,
+			opacity: .78
+		},
+		animationDuration: 750,
+		animationDelay: (idx) => Math.min(idx * 3, 350)
+	})).filter((s) => s.data.length > 0);
 	return {
 		...base(),
+		legend: {
+			top: 0,
+			textStyle: {
+				color: c.text,
+				fontSize: 11
+			}
+		},
+		grid: {
+			left: 20,
+			right: 25,
+			top: 42,
+			bottom: 25,
+			containLabel: true
+		},
 		xAxis: {
 			type: "value",
 			splitNumber: 4,
@@ -295,7 +365,7 @@ function scatter(points, x = "mileage") {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
 		yAxis: {
@@ -308,26 +378,18 @@ function scatter(points, x = "mileage") {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
-		series: [{
-			type: "scatter",
-			name: "Listing historis",
-			data: points.map((p) => [x === "mileage" ? p.mileage : p.production_year, p.price]),
-			symbolSize: 6,
-			itemStyle: {
-				color: c.accent,
-				opacity: .65
-			}
-		}]
+		series
 	};
 }
 function grouped(labels, series, axisName = "Harga (Rp)") {
 	const c = palette();
+	const singleSeries = series.length === 1;
 	return {
 		...base(),
-		legend: {
+		legend: singleSeries ? void 0 : {
 			top: 0,
 			textStyle: {
 				color: c.text,
@@ -337,7 +399,7 @@ function grouped(labels, series, axisName = "Harga (Rp)") {
 		grid: {
 			left: 20,
 			right: 20,
-			top: 40,
+			top: singleSeries ? 24 : 40,
 			bottom: 20,
 			containLabel: true
 		},
@@ -352,7 +414,7 @@ function grouped(labels, series, axisName = "Harga (Rp)") {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
 		yAxis: {
@@ -370,17 +432,30 @@ function grouped(labels, series, axisName = "Harga (Rp)") {
 		series: series.map((s, i) => ({
 			type: "bar",
 			name: s.name,
-			data: s.values,
+			data: singleSeries ? s.values.map((val, j) => ({
+				value: val,
+				itemStyle: {
+					color: c.categories[j % c.categories.length],
+					borderRadius: [
+						0,
+						5,
+						5,
+						0
+					]
+				}
+			})) : s.values,
 			barMaxWidth: 22,
-			itemStyle: {
-				color: i === 0 ? c.accent : c.neutral,
+			itemStyle: singleSeries ? void 0 : {
+				color: c.categories[i % c.categories.length],
 				borderRadius: [
 					0,
-					3,
-					3,
+					5,
+					5,
 					0
 				]
-			}
+			},
+			animationDuration: 800,
+			animationDelay: (idx) => Math.min(idx * 55, 420)
 		}))
 	};
 }
@@ -390,6 +465,20 @@ function evaluationScatter(rows, residual = false) {
 	const high = Math.max(...rows.map((r) => Math.max(r.actual, r.predicted)));
 	return {
 		...base(),
+		legend: {
+			top: 0,
+			textStyle: {
+				color: c.text,
+				fontSize: 11
+			}
+		},
+		grid: {
+			left: 20,
+			right: 25,
+			top: 42,
+			bottom: 25,
+			containLabel: true
+		},
 		xAxis: {
 			type: "value",
 			name: residual ? "Estimasi (Rp)" : "Aktual (Rp)",
@@ -401,7 +490,7 @@ function evaluationScatter(rows, residual = false) {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
 		yAxis: {
@@ -415,19 +504,21 @@ function evaluationScatter(rows, residual = false) {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
-		series: [{
+		series: residual ? [{
 			type: "scatter",
-			name: residual ? "Residual testing" : "Prediksi testing",
-			data: rows.map((r) => residual ? [r.predicted, r.residual] : [r.actual, r.predicted]),
+			name: "Residual positif",
+			data: rows.filter((r) => r.residual >= 0).map((r) => [r.predicted, r.residual]),
 			symbolSize: 6,
 			itemStyle: {
-				color: c.accent,
-				opacity: .65
+				color: c.categories[1],
+				opacity: .72
 			},
-			markLine: residual ? {
+			animationDuration: 750,
+			animationDelay: (idx) => Math.min(idx * 4, 320),
+			markLine: {
 				data: [{ yAxis: 0 }],
 				symbol: "none",
 				label: { show: false },
@@ -435,19 +526,42 @@ function evaluationScatter(rows, residual = false) {
 					color: c.ink,
 					type: "dashed"
 				}
-			} : void 0
-		}, ...!residual ? [{
+			}
+		}, {
+			type: "scatter",
+			name: "Residual negatif",
+			data: rows.filter((r) => r.residual < 0).map((r) => [r.predicted, r.residual]),
+			symbolSize: 6,
+			itemStyle: {
+				color: c.categories[0],
+				opacity: .72
+			},
+			animationDuration: 750,
+			animationDelay: (idx) => Math.min(idx * 4, 320)
+		}] : [{
+			type: "scatter",
+			name: "Prediksi testing",
+			data: rows.map((r) => [r.actual, r.predicted]),
+			symbolSize: 6,
+			itemStyle: {
+				color: c.categories[2],
+				opacity: .72
+			},
+			animationDuration: 750,
+			animationDelay: (idx) => Math.min(idx * 4, 320)
+		}, {
 			type: "line",
 			name: "Referensi ideal",
 			data: [[low, low], [high, high]],
 			symbol: "none",
 			lineStyle: {
-				color: c.ink,
+				color: c.categories[0],
 				type: "dashed",
-				width: 1
+				width: 1.5
 			},
+			animationDuration: 700,
 			silent: true
-		}] : []]
+		}]
 	};
 }
 function coefficients(data) {
@@ -472,7 +586,7 @@ function coefficients(data) {
 			},
 			splitLine: { lineStyle: {
 				color: c.border,
-				type: "dashed"
+				type: "solid"
 			} }
 		},
 		yAxis: {
@@ -492,9 +606,24 @@ function coefficients(data) {
 			name: "Koefisien (IDR per unit transformasi)",
 			data: rows.map((r) => ({
 				value: r.coefficient,
-				itemStyle: { color: r.coefficient >= 0 ? c.accent : c.ink }
+				itemStyle: {
+					color: r.coefficient >= 0 ? c.categories[1] : c.categories[2],
+					borderRadius: r.coefficient >= 0 ? [
+						0,
+						4,
+						4,
+						0
+					] : [
+						4,
+						0,
+						0,
+						4
+					]
+				}
 			})),
-			barMaxWidth: 18
+			barMaxWidth: 18,
+			animationDuration: 800,
+			animationDelay: (idx) => Math.min(idx * 40, 400)
 		}]
 	};
 }
@@ -534,9 +663,9 @@ function heatmap(data) {
 			left: "center",
 			bottom: 0,
 			inRange: { color: [
-				c.ink,
+				c.heatNeg,
 				c.surface,
-				c.accent
+				c.heatPos
 			] },
 			textStyle: { color: c.text }
 		},
@@ -549,12 +678,15 @@ function heatmap(data) {
 			]])),
 			label: {
 				show: true,
+				color: c.ink,
 				formatter: (p) => Array.isArray(p.value) ? number(Number(p.value[2]), 2) : ""
 			},
 			itemStyle: {
 				borderWidth: 2,
 				borderColor: c.surface
-			}
+			},
+			animationDuration: 700,
+			animationDelay: (idx) => Math.min(idx * 40, 360)
 		}]
 	};
 }

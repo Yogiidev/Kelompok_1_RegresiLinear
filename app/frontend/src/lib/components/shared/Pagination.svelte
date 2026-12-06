@@ -7,24 +7,29 @@
 </script>
 
 <div class="pagination">
-  <span>{number(data.total)} hasil · Halaman {data.page} dari {Math.max(1, data.total_pages)}</span>
+  <span class="num">
+    {number(data.total)} hasil, halaman {data.page} dari {Math.max(1, data.total_pages)}
+  </span>
   <div class="pagination-buttons">
     <Button
       class="av-btn"
       variant="outline"
+      size="sm"
       aria-label="Halaman sebelumnya"
       disabled={data.page <= 1}
       onclick={() => onchange(data.page - 1)}
     >
-      <ChevronLeft size={15} />
-    </Button><Button
+      <ChevronLeft size={15} aria-hidden="true" />Sebelumnya
+    </Button>
+    <Button
       class="av-btn"
       variant="outline"
+      size="sm"
       aria-label="Halaman berikutnya"
       disabled={data.page >= data.total_pages}
       onclick={() => onchange(data.page + 1)}
     >
-      <ChevronRight size={15} />
+      Berikutnya<ChevronRight size={15} aria-hidden="true" />
     </Button>
   </div>
 </div>

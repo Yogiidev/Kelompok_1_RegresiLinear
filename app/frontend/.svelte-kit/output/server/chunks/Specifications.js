@@ -7,7 +7,7 @@ function Specifications($$renderer, $$props) {
 		let { vehicle } = $$props;
 		function display(key, v) {
 			const f = appState.metadata?.features.find((f) => f.name === key);
-			if (v === null || v === void 0) return "—";
+			if (v === null || v === void 0) return "-";
 			if (key === "price" || key === "offered_price" || key === "monthly_instalment") return money(Number(v));
 			if (f?.options.length && f.data_type === "integer") return v === 1 ? "Ada" : "Tidak ada";
 			if (key === "mileage") return `${number(Number(v))} km`;

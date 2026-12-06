@@ -2151,13 +2151,13 @@ function Input($$renderer, $$props) {
 		let { ref = null, value = void 0, type, files = void 0, class: className, "data-slot": dataSlot = "input", $$slots, $$events, ...restProps } = $$props;
 		if (type === "file") $$renderer.push(`<!--[0--><input${attributes({
 			"data-slot": dataSlot,
-			class: clsx(cn("dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base transition-colors file:h-6 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50", className)),
+			class: clsx(cn("border-input bg-surface text-foreground focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-ring aria-invalid:border-destructive disabled:bg-muted h-10 rounded-[var(--radius-control)] border px-3 py-1 text-base transition-[background-color,border-color] duration-150 file:h-6 file:text-sm file:font-medium md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-55", className)),
 			type: "file",
 			...restProps
 		}, void 0, void 0, void 0, 4)}/>`);
 		else $$renderer.push(`<!--[-1--><input${attributes({
 			"data-slot": dataSlot,
-			class: clsx(cn("dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base transition-colors file:h-6 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50", className)),
+			class: clsx(cn("border-input bg-surface text-foreground focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-ring aria-invalid:border-destructive disabled:bg-muted h-10 rounded-[var(--radius-control)] border px-3 py-1 text-base transition-[background-color,border-color] duration-150 file:h-6 file:text-sm file:font-medium md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-55", className)),
 			type,
 			value,
 			...restProps
@@ -2198,7 +2198,7 @@ function Popover_content($$renderer, $$props) {
 								"data-slot": "popover-content",
 								sideOffset,
 								align,
-								class: cn("bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 flex flex-col gap-2.5 rounded-lg p-2.5 text-sm shadow-md ring-1 duration-100 z-50 w-72 origin-(--bits-popover-content-transform-origin) outline-hidden", className)
+								class: cn("bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 border border-rule shadow-[var(--shadow-card-hover)] flex flex-col gap-2 rounded-xl p-2 text-sm duration-150 z-50 w-72 origin-(--bits-popover-content-transform-origin) outline-hidden", className)
 							},
 							restProps,
 							{
@@ -2488,7 +2488,7 @@ function Input_group($$renderer, $$props) {
 		$$renderer.push(`<div${attributes({
 			"data-slot": "input-group",
 			role: "group",
-			class: clsx(cn("group/input-group border-input dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-disabled:bg-input/50 dark:has-disabled:bg-input/80 h-8 rounded-lg border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto", className)),
+			class: clsx(cn("group/input-group border-input dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot][aria-invalid=true]]:border-destructive has-disabled:bg-input/50 h-9 rounded-none border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-55 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto", className)),
 			...props
 		})}>`);
 		children?.($$renderer);
@@ -2507,7 +2507,7 @@ function Command_input($$renderer, $$props) {
 			if (Input_group) {
 				$$renderer.push("<!--[-->");
 				Input_group($$renderer, {
-					class: "bg-input/30 border-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!",
+					class: "bg-surface border-rule h-9! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2.5!",
 					children: ($$renderer) => {
 						{
 							function child($$renderer, { props }) {
@@ -2603,7 +2603,7 @@ function Command_item($$renderer, $$props) {
 				Command_item$1($$renderer, spread_props([
 					{
 						"data-slot": "command-item",
-						class: cn("data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg:not([class*='size-'])]:size-4 group/command-item [&_svg]:pointer-events-none [&_svg]:shrink-0", "data-disabled:pointer-events-none data-disabled:opacity-50", className)
+						class: cn("data-selected:bg-accent data-selected:text-primary data-selected:*:[svg]:text-primary relative flex cursor-default items-center gap-2 rounded-lg px-2.5 py-2 text-sm outline-hidden select-none transition-[background-color,color] duration-150 [&_svg:not([class*='size-'])]:size-4 group/command-item [&_svg]:pointer-events-none [&_svg]:shrink-0", "data-disabled:pointer-events-none data-disabled:opacity-55", className)
 					},
 					restProps,
 					{
@@ -2690,7 +2690,7 @@ function Command($$renderer, $$props) {
 				Command$1($$renderer, spread_props([
 					{
 						"data-slot": "command",
-						class: cn("bg-popover text-popover-foreground rounded-xl! p-1 flex size-full flex-col overflow-hidden", className)
+						class: cn("bg-popover text-popover-foreground rounded-lg! p-1 flex size-full flex-col overflow-hidden", className)
 					},
 					restProps,
 					{
@@ -2745,7 +2745,7 @@ function VehicleField($$renderer, $$props) {
 		let $$inner_renderer;
 		function $$render_inner($$renderer) {
 			$$renderer.push(`<div class="field"><label${attr("for", id)}>${escape_html(label())}`);
-			if (!feature.required) $$renderer.push(`<!--[0--><span class="muted">· opsional</span>`);
+			if (!feature.required) $$renderer.push(`<!--[0--><span class="muted">(opsional)</span>`);
 			else $$renderer.push("<!--[-1-->");
 			$$renderer.push(`<!--]--></label> `);
 			if (feature.data_type === "string") {
@@ -2935,7 +2935,7 @@ function VehicleField($$renderer, $$props) {
 			}
 			$$renderer.push(`<!--]--> `);
 			if (error) $$renderer.push(`<!--[0--><p class="field-error"${attr("id", `${id}-error`)}>${escape_html(error)}</p>`);
-			else if (!choices().length && feature.observed_min !== null) $$renderer.push(`<!--[1--><p class="field-hint"${attr("id", `${id}-hint`)}>Training: ${escape_html(feature.name === "production_year" ? feature.observed_min : number(feature.observed_min))}–${escape_html(feature.name === "production_year" ? feature.observed_max : number(feature.observed_max))}
+			else if (!choices().length && feature.observed_min !== null) $$renderer.push(`<!--[1--><p class="field-hint"${attr("id", `${id}-hint`)}>Training: ${escape_html(feature.name === "production_year" ? feature.observed_min : number(feature.observed_min))} s.d. ${escape_html(feature.name === "production_year" ? feature.observed_max : number(feature.observed_max))}
       ${escape_html(feature.unit === "km" ? "km" : "")}</p>`);
 			else if (feature.name === "model") $$renderer.push(`<!--[2--><p class="field-hint"${attr("id", `${id}-hint`)}>Varian mengikuti merek yang dipilih.</p>`);
 			else $$renderer.push("<!--[-1-->");
@@ -2998,7 +2998,7 @@ function VehicleForm($$renderer, $$props) {
 				}
 				$$renderer.push(`<!--]--> `);
 				if (offer) {
-					$$renderer.push(`<!--[0--><fieldset class="form-section"${attr("disabled", disabled, true)}><legend>Informasi penawaran</legend> <div class="field"><label${attr("for", `${prefix}-offered_price`)}>Harga penawaran <span class="muted">· opsional</span></label>`);
+					$$renderer.push(`<!--[0--><fieldset class="form-section"${attr("disabled", disabled, true)}><legend>Informasi penawaran</legend> <div class="field"><label${attr("for", `${prefix}-offered_price`)}>Harga penawaran <span class="muted">(opsional)</span></label>`);
 					Input($$renderer, {
 						id: `${prefix}-offered_price`,
 						type: "number",

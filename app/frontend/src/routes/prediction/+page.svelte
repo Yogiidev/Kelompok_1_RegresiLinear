@@ -10,6 +10,7 @@
   import VehicleQueue from '#lib/components/vehicle/VehicleQueue.svelte';
   import VehicleSummary from '#lib/components/vehicle/VehicleSummary.svelte';
   import HistoricalBenchmark from '#lib/components/prediction/HistoricalBenchmark.svelte';
+  import CountUp from '#lib/components/shared/CountUp.svelte';
   import { appState, loadMetadata } from '#lib/state/app.svelte.js';
   import { api, ApiError, errorText } from '#lib/api/client.js';
   import { validateVehicle } from '#lib/utils/vehicle.js';
@@ -161,7 +162,7 @@
               <div>
                 <h2>Spesifikasi kendaraan</h2>
                 <p class="small muted">
-                  {appState.metadata.features.length} fitur wajib · Sesuai model training
+                  {appState.metadata.features.length} fitur wajib sesuai model training
                 </p>
               </div>
               <Button class="av-btn" variant="outline" onclick={example} disabled={busy}>
@@ -175,9 +176,7 @@
                 predict();
               }}
             >
-              <VehicleForm bind:value={draft} {errors} disabled={busy} />{#if error}<div
-                  style="margin-bottom:18px"
-                >
+              <VehicleForm bind:value={draft} {errors} disabled={busy} />{#if error}<div class="mb-4">
                   <Feedback {error} />
                 </div>{/if}
               <div class="form-actions">
@@ -193,31 +192,30 @@
             <div class="price-result" aria-live="polite">
               <VehicleSummary vehicle={submitted ?? draft} />
               <div class="divider"></div>
-              {#if result && submitted}<span class="eyebrow">Estimasi harga</span>
-                <div class="price">{money(result.predicted_price)}</div>
+              {#if result && submitted}<span class="result-label">Estimasi harga</span>
+                <div class="price"><CountUp value={money(result.predicted_price)} /></div>
                 <p class="small muted">
                   Estimasi dihasilkan oleh model Regresi Linear berdasarkan karakteristik kendaraan
                   yang dimasukkan.
                 </p>
                 <p class="success-line">
-                  {#if result.history_saved}<Check size={14} />Tersimpan pada riwayat{:else}Riwayat
+                  {#if result.history_saved}<Check size={14} aria-hidden="true" />Tersimpan pada riwayat{:else}Riwayat
                     belum tersimpan{/if}
                 </p>
                 {#if result.market_comparison}<div class="queue-summary">
                     <strong>{position(result.market_comparison.status)}</strong>
                     <div class="small muted">
-                      Penawaran {money(result.market_comparison.offered_price)} · Selisih {money(
+                      Penawaran {money(result.market_comparison.offered_price)}, selisih {money(
                         result.market_comparison.difference,
                       )} ({percent(result.market_comparison.difference_percentage)})
                     </div>
                   </div>{/if}{#each result.warnings as warning}<p
-                    class="notice"
-                    style="margin-top:12px"
+                    class="notice section-space"
                   >
                     {warning}
                   </p>{/each}
-                <p class="small muted" style="margin-top:15px">
-                  {result.model.algorithm} · {result.model.version}
+                <p class="small muted num section-space">
+                  {result.model.algorithm} ({result.model.version})
                 </p>
                 <div class="inline-actions section-space">
                   <Button class="av-btn" variant="outline" onclick={() => carry('/comparison')}>
@@ -258,7 +256,7 @@
           </div>
         </div>{:else}<div class="prediction-grid">
           <section class="panel panel-padding">
-            <h2 style="margin-bottom:20px">Antrean kendaraan</h2>
+            <h2 class="mb-4">Antrean kendaraan</h2>
             <form
               novalidate
               onsubmit={(e) => {
@@ -295,11 +293,13 @@
               description="Lengkapi kendaraan dalam antrean, lalu jalankan prediksi bersama."
             >
               {#if batchResult.length}<div class="panel-padding">
-                  <div class="eyebrow">Rentang estimasi</div>
-                  <h2 style="margin-top:8px">
-                    {money(Math.min(...batchResult.map((r) => r.predicted_price)))} – {money(
-                      Math.max(...batchResult.map((r) => r.predicted_price)),
-                    )}
+                  <div class="result-label">Rentang estimasi</div>
+                  <h2 class="num section-space">
+                    <CountUp
+                      value={`${money(Math.min(...batchResult.map((r) => r.predicted_price)))} s.d. ${money(
+                        Math.max(...batchResult.map((r) => r.predicted_price)),
+                      )}`}
+                    />
                   </h2>
                   <p class="small muted">{batchResult.length} kendaraan diproses</p>
                 </div>
@@ -320,8 +320,7 @@
                 </div>
                 <div class="panel-padding">
                   {#each batchResult as row, i}{#each row.warnings as warning}<p
-                        class="notice"
-                        style="margin-bottom:9px"
+                        class="notice mb-2"
                       >
                         {batchNames[i]}: {warning}
                       </p>{/each}{/each}

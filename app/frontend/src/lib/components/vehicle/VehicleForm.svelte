@@ -52,7 +52,7 @@
       <legend>Informasi penawaran</legend>
       <div class="field">
         <label for={`${prefix}-offered_price`}>
-          Harga penawaran <span class="muted">· opsional</span>
+          Harga penawaran <span class="muted">(opsional)</span>
         </label><Input
           id={`${prefix}-offered_price`}
           type="number"

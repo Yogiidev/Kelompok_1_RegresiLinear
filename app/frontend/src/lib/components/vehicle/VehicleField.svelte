@@ -34,7 +34,7 @@
 
 <div class="field">
   <label for={id}>
-    {label}{#if !feature.required}<span class="muted"> · opsional</span>{/if}
+    {label}{#if !feature.required}<span class="muted"> (opsional)</span>{/if}
   </label>
   {#if feature.data_type === 'string'}<Popover.Root bind:open>
       <Popover.Trigger
@@ -97,7 +97,7 @@
     >
       Training: {feature.name === 'production_year'
         ? feature.observed_min
-        : number(feature.observed_min)}–{feature.name === 'production_year'
+        : number(feature.observed_min)} s.d. {feature.name === 'production_year'
         ? feature.observed_max
         : number(feature.observed_max)}
       {feature.unit === 'km' ? 'km' : ''}

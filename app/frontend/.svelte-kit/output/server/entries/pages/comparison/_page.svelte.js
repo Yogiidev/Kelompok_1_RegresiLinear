@@ -49,7 +49,7 @@ function _page($$renderer, $$props) {
 								$$settled = false;
 							},
 							children: ($$renderer) => {
-								$$renderer.push(`<div class="grid-2"><section class="panel panel-padding"><h2 style="margin-bottom:20px">${escape_html(mode === "vehicles" ? "Kendaraan pembanding" : "Spesifikasi & penawaran")}</h2> <form novalidate="">`);
+								$$renderer.push(`<div class="grid-2"><section class="panel panel-padding"><h2 class="mb-4">${escape_html(mode === "vehicles" ? "Kendaraan pembanding" : "Spesifikasi & penawaran")}</h2> <form novalidate="">`);
 								if (mode === "vehicles") {
 									$$renderer.push("<!--[0-->");
 									VehicleQueue($$renderer, {
@@ -72,7 +72,7 @@ function _page($$renderer, $$props) {
 										}
 									});
 								} else {
-									$$renderer.push(`<!--[-1--><div class="inline-actions" style="margin-bottom:20px">`);
+									$$renderer.push(`<!--[-1--><div class="inline-actions mb-4">`);
 									Button($$renderer, {
 										class: "av-btn",
 										variant: "outline",

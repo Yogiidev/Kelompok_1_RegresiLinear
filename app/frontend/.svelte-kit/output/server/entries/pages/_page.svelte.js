@@ -64,28 +64,34 @@ function _page($$renderer, $$props) {
 				},
 				$$slots: { default: true }
 			});
-			$$renderer.push(`<!----> <div class="toolbar"><span class="tag">Listing historis</span>`);
+			$$renderer.push(`<!----> <div class="toolbar"><span class="small muted">Listing historis</span> `);
 			if (Object.keys(filters()).length) {
-				$$renderer.push(`<!--[0--><span class="small muted">Filter aktif</span>`);
+				$$renderer.push(`<!--[0--><span class="tag accent">Filter aktif</span> `);
 				Button($$renderer, {
 					class: "av-btn",
 					variant: "ghost",
 					onclick: () => goto("/"),
 					children: ($$renderer) => {
-						Rotate_ccw($$renderer, { size: 14 });
+						Rotate_ccw($$renderer, {
+							size: 14,
+							"aria-hidden": "true"
+						});
 						$$renderer.push(`<!---->Reset`);
 					},
 					$$slots: { default: true }
 				});
 				$$renderer.push(`<!---->`);
 			} else $$renderer.push("<!--[-1-->");
-			$$renderer.push(`<!--]--> <div style="margin-left:auto">`);
+			$$renderer.push(`<!--]--> <div class="toolbar-spacer">`);
 			Button($$renderer, {
 				class: "av-btn",
 				variant: "outline",
 				onclick: () => filterOpen = true,
 				children: ($$renderer) => {
-					Sliders_horizontal($$renderer, { size: 14 });
+					Sliders_horizontal($$renderer, {
+						size: 14,
+						"aria-hidden": "true"
+					});
 					$$renderer.push(`<!---->Filter data`);
 				},
 				$$slots: { default: true }
@@ -104,7 +110,7 @@ function _page($$renderer, $$props) {
 							{
 								label: "Kendaraan historis",
 								value: number(s.total_cars),
-								hint: `${number(s.brands)} merek · ${number(s.models)} varian`
+								hint: `${number(s.brands)} merek, ${number(s.models)} varian`
 							},
 							{
 								label: "Rata-rata harga",
@@ -118,7 +124,7 @@ function _page($$renderer, $$props) {
 							},
 							{
 								label: "Rentang harga",
-								value: `${money(s.minimum_price)} – ${money(s.maximum_price)}`,
+								value: `${money(s.minimum_price)} s.d. ${money(s.maximum_price)}`,
 								hint: "Minimum hingga maksimum",
 								small: true
 							}
@@ -130,13 +136,13 @@ function _page($$renderer, $$props) {
 							description: "Perluas rentang atau kosongkan filter untuk melihat data historis.",
 							children: ($$renderer) => {
 								if (s.total_cars) {
-									$$renderer.push(`<!--[0--><div class="dashboard-charts"><section class="panel"><div class="panel-head"><div><h2>Distribusi harga kendaraan</h2> <p>${escape_html(number(s.total_cars))} observasi · Harga penawaran dalam Rupiah</p></div></div> <div class="chart-wrap">`);
+									$$renderer.push(`<!--[0--><div class="dashboard-charts"><section class="panel"><div class="panel-head"><div><h2>Distribusi harga kendaraan</h2> <p>${escape_html(number(s.total_cars))} observasi, harga penawaran dalam Rupiah</p></div></div> <div class="chart-wrap">`);
 									BaseChart($$renderer, {
 										options: histogram(d.distribution.price_distribution),
 										label: "Histogram distribusi harga kendaraan historis",
 										height: 310
 									});
-									$$renderer.push(`<!----></div> <p class="chart-caption">Frekuensi kendaraan pada setiap interval harga.</p></section> <section class="panel"><div class="panel-head"><div><h2>Harga menurut merek</h2> <p>Rata-rata harga · Maksimum 10 merek ditampilkan</p></div></div> <div class="chart-wrap">`);
+									$$renderer.push(`<!----></div> <p class="chart-caption">Frekuensi kendaraan pada setiap interval harga.</p></section> <section class="panel"><div class="panel-head"><div><h2>Harga menurut merek</h2> <p>Rata-rata harga (maksimum 10 merek ditampilkan)</p></div></div> <div class="chart-wrap">`);
 									BaseChart($$renderer, {
 										options: bars(d.distribution.groups),
 										label: "Rata-rata harga historis berdasarkan merek",
@@ -206,11 +212,11 @@ function _page($$renderer, $$props) {
 													$$slots: { default: true }
 												});
 											}
-											$$renderer.push(`<!--]--></div> <div class="panel panel-padding"><div class="eyebrow">Catatan analisis</div> <h2 style="margin:10px 0 17px">Konteks di balik angka</h2> `);
-											if (s.most_listed_brands[0]) $$renderer.push(`<!--[0--><p class="prose"><strong>${escape_html(s.most_listed_brands[0].category)}</strong> memiliki listing terbanyak
+											$$renderer.push(`<!--]--></div> <div class="panel panel-padding"><h2>Konteks di balik angka</h2> `);
+											if (s.most_listed_brands[0]) $$renderer.push(`<!--[0--><p class="prose section-space"><strong>${escape_html(s.most_listed_brands[0].category)}</strong> memiliki listing terbanyak
                     pada hasil filter, sebanyak <strong>${escape_html(number(s.most_listed_brands[0].count))}</strong> kendaraan.</p>`);
 											else $$renderer.push("<!--[-1-->");
-											$$renderer.push(`<!--]--> <div class="divider"></div> <p class="prose">Rata-rata jarak tempuh ${escape_html(number(s.average_mileage))} km. Tahun produksi mencakup ${escape_html(s.year_min)}–${escape_html(s.year_max)}.</p> <div class="notice section-space">Tahun produksi menunjukkan kelompok kendaraan, bukan waktu pencatatan harga. Data
+											$$renderer.push(`<!--]--> <div class="divider"></div> <p class="prose">Rata-rata jarak tempuh ${escape_html(number(s.average_mileage))} km. Tahun produksi mencakup ${escape_html(s.year_min)} s.d. ${escape_html(s.year_max)}.</p> <div class="notice section-space">Tahun produksi menunjukkan kelompok kendaraan, bukan waktu pencatatan harga. Data
                   ini tidak menggambarkan pergerakan pasar real-time.</div></div></div>`);
 										},
 										$$slots: { default: true }

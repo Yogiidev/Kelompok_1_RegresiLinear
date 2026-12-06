@@ -26,7 +26,7 @@
     <Feedback {loading} {error} {retry}>
       {#if data}{#if data.historical.count}<p class="small muted">
             {data.criteria.brand}
-            {data.criteria.model} · Toleransi tahun ±{data.criteria.year_tolerance}
+            {data.criteria.model} (toleransi tahun ±{data.criteria.year_tolerance})
           </p>
           <dl class="bench-stats">
             {#each [['Minimum', data.historical.minimum_price], ['Maksimum', data.historical.maximum_price], ['Rata-rata', data.historical.average_price], ['Median', data.historical.median_price]] as [label, value]}<div>
@@ -37,7 +37,7 @@
           {#if data.relative_position}<div class="notice">
               <strong>{position(data.relative_position.status)}</strong><br />Persentil empiris {percent(
                 data.relative_position.percentile_rank,
-              )} · Selisih terhadap median {money(data.relative_position.difference_from_median)} ({percent(
+              )}, selisih terhadap median {money(data.relative_position.difference_from_median)} ({percent(
                 data.relative_position.difference_percentage_from_median,
               )}). Persentil menunjukkan posisi dalam sampel, bukan confidence.
             </div>{/if}
@@ -79,7 +79,7 @@
                 {#each data.cars as car}<tr>
                     <td>
                       <a class="text-link" href={`/cars/${car.id}`}>{car.brand} {car.model}</a>
-                      <div class="cell-sub">{car.production_year} · {number(car.mileage)} km</div>
+                      <div class="cell-sub">{car.production_year}, {number(car.mileage)} km</div>
                     </td><td class="numeric">{money(car.price)}</td><td class="small muted">
                       Selisih {car.similarity?.year_distance} tahun<br />{number(
                         car.similarity?.mileage_distance,

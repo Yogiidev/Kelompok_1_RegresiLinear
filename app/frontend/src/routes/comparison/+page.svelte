@@ -82,7 +82,7 @@
     >
       <div class="grid-2">
         <section class="panel panel-padding">
-          <h2 style="margin-bottom:20px">
+          <h2 class="mb-4">
             {mode === 'vehicles' ? 'Kendaraan pembanding' : 'Spesifikasi & penawaran'}
           </h2>
           <form
@@ -98,7 +98,7 @@
                 {errors}
                 limit={appState.metadata.limits.comparison}
                 disabled={busy}
-              />{:else}<div class="inline-actions" style="margin-bottom:20px">
+              />{:else}<div class="inline-actions mb-4">
                 <Button
                   class="av-btn"
                   variant="outline"
@@ -177,7 +177,7 @@
               </thead><tbody>
                 <tr>
                   <td>Estimasi harga</td>{#each result.cars as car}<td class="num">
-                      <strong>{money(car.result.predicted_price)}</strong>
+                      {money(car.result.predicted_price)}
                     </td>{/each}
                 </tr><tr>
                   <td>Harga penawaran</td>{#each result.cars as car}<td class="num">
@@ -187,13 +187,13 @@
                   <td>Posisi penawaran</td>{#each result.cars as car}<td>
                       {car.result.market_comparison
                         ? position(car.result.market_comparison.status)
-                        : '—'}
+                        : '-'}
                     </td>{/each}
                 </tr><tr>
                   <td>Selisih penawaran</td>{#each result.cars as car}<td>
                       {car.result.market_comparison
                         ? `${money(car.result.market_comparison.difference)} (${percent(car.result.market_comparison.difference_percentage)})`
-                        : '—'}
+                        : '-'}
                     </td>{/each}
                 </tr><tr>
                   <td>Selisih dari kendaraan pertama</td>{#each result.cars as car}<td>
@@ -219,8 +219,7 @@
           </div>
           <div class="panel-padding">
             {#each result.cars as car, i}{#each car.result.warnings as warning}<p
-                  class="notice"
-                  style="margin-bottom:8px"
+                  class="notice mb-2"
                 >
                   {names[i]}: {warning}
                 </p>{/each}{/each}

@@ -12,6 +12,7 @@
   } from 'echarts/components';
   import { CanvasRenderer } from 'echarts/renderers';
   import { appState } from '#lib/state/app.svelte.js';
+
   use([
     BarChart,
     ScatterChart,
@@ -26,16 +27,20 @@
     AriaComponent,
     CanvasRenderer,
   ]);
+
   let {
     options,
     label,
     height = 300,
   }: { options: EChartsCoreOption; label: string; height?: number } = $props();
+
   let element: HTMLDivElement;
   let chart = $state.raw<ECharts>();
+  let visible = $state(false);
+
   onMount(() => {
     let instance: ECharts | undefined;
-    const observer = new ResizeObserver(() => {
+    const resizeObserver = new ResizeObserver(() => {
       if (element.clientWidth > 0 && element.clientHeight > 0) {
         if (!instance) {
           instance = init(element, undefined, { renderer: 'canvas' });
@@ -43,28 +48,47 @@
         } else instance.resize();
       }
     });
-    observer.observe(element);
+    resizeObserver.observe(element);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          visible = true;
+          intersectionObserver.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    intersectionObserver.observe(element);
+
     return () => {
-      observer.disconnect();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       instance?.dispose();
       chart = undefined;
     };
   });
+
   $effect(() => {
     const current = options;
-    const mode = appState.theme;
-    if (chart)
+    const _mode = appState.theme;
+    if (chart && visible) {
+      const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       chart.setOption(
         {
           ...current,
-          animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
-          animationDuration: 180,
-          textStyle: { fontFamily: 'Inter,sans-serif', fontSize: 11 },
+          animation: animate,
+          animationDuration: animate ? 800 : 0,
+          animationDurationUpdate: animate ? 520 : 0,
+          animationEasing: 'cubicOut',
+          animationEasingUpdate: 'cubicOut',
+          textStyle: { fontFamily: 'IBM Plex Sans, ui-sans-serif, sans-serif', fontSize: 12 },
           aria: { enabled: true, label: { description: label } },
           backgroundColor: 'transparent',
         },
         { notMerge: true },
       );
+    }
   });
 </script>
 
